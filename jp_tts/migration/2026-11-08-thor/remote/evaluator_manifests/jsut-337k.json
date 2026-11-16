@@ -1,0 +1,22 @@
+{
+  "label": "337k · 11月5日晚间快照",
+  "epoch": 337,
+  "steps": 337000,
+  "source_model": "/app/jp_tts_tr/exp/jsut_basic5000_vits_prosody_v1/337epoch.pth",
+  "source_sha256": "e79e6f30b5ef248520cd3ac8a4cc11cfa061b99bef9add4d18d2e6a29ddd5706",
+  "experiment": "jsut_basic5000_vits_prosody_v1",
+  "sample_rate": 22050,
+  "g2p": "pyopenjtalk_prosody",
+  "token_count": 46,
+  "espnet_commit": "b5b372ab9e065caf8b4f5ee14436b59ca3f28766",
+  "source_mtime": "2026-11-05T12:43:27.591188+00:00",
+  "id": "jsut-337k",
+  "created_at": "2026-11-05T12:57:29.929503+00:00",
+  "files": {
+    "tokens.txt": "84479bff3e1cfffdcf73448b29ce2a151432be7f7630930228f5c01f5ec8007c",
+    "environment.json": "1cdad33d8475a205a9d9fbe3f4f244e03f4509fe7e8712d26d49417796ef31e7",
+    "model.pth": "e79e6f30b5ef248520cd3ac8a4cc11cfa061b99bef9add4d18d2e6a29ddd5706",
+    "config.yaml": "0b9a8a237f88bc0d4a54667f76d1839ba89a388dc5b40774099385d2e53fd6f7",
+    "experiment.json": "cadd94348d5136215ad479663999eb7718d1abdabad713079e999386f6a48a25"
+  }
+}

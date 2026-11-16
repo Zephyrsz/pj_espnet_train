@@ -1,0 +1,119 @@
+{
+  "host": "iZgw8b60d5mvp4chauyi20Z",
+  "architecture": "x86_64",
+  "user": "roger",
+  "root": "/app/tts_tr/tr/cn0202",
+  "release": "/app/tts_tr/tr/cn0202/releases/83aed40c9be3db76",
+  "experiment": "cn0202_vits_phone_confirmed_v1",
+  "processes": [],
+  "missing_optional_files": [
+    "/app/tts_tr/tr/cn0202/scripts/bootstrap_thor.sh",
+    "/app/tts_tr/tr/cn0202/scripts/activate.sh",
+    "/app/tts_tr/tr/cn0202/scripts/repair_vendor_wheel_tag.py"
+  ],
+  "local_comparison": [
+    {
+      "file": "DEPENDENCIES.md",
+      "remote_sha256": "64aa5f3dd2ff19431989206cd9f6508ae7a14907d2d08f327bdd8304d064811e",
+      "local_sha256": "64aa5f3dd2ff19431989206cd9f6508ae7a14907d2d08f327bdd8304d064811e",
+      "matches_local": true
+    },
+    {
+      "file": "PLAN.md",
+      "remote_sha256": "73c40fd53aa5ee9c5ed18702dab22c6d5f39ef22f9c331809979cf2fba726527",
+      "local_sha256": "c7c33f044ac27001314b44d0e14f55df166baf9034236adcd7cee41d94f30237",
+      "matches_local": false
+    },
+    {
+      "file": "README.md",
+      "remote_sha256": "66e811805fea49e952a299ed550fa8fd7716fb89d8646910607b7d8480d47951",
+      "local_sha256": "2516c9d505f5dbd309e6011109d4a005e44ad9f567b2ec6fe78595f905fc6e5e",
+      "matches_local": false
+    },
+    {
+      "file": "bootstrap.sh",
+      "remote_sha256": "f025b4dc18b91fe119ae24ca05785d2e8e30e306bc2275267853bbb0e79b4ef8",
+      "local_sha256": "f025b4dc18b91fe119ae24ca05785d2e8e30e306bc2275267853bbb0e79b4ef8",
+      "matches_local": true
+    },
+    {
+      "file": "collect_reports.py",
+      "remote_sha256": "f67a6889d4d2d6b4f2364ff0013beffb987b37ca4691d520264b99cf3687c7bd",
+      "local_sha256": "f67a6889d4d2d6b4f2364ff0013beffb987b37ca4691d520264b99cf3687c7bd",
+      "matches_local": true
+    },
+    {
+      "file": "deploy.py",
+      "remote_sha256": "97083b72e75391e81580dd420775f6773b7fb00e939a4253eec1f494fdedd644",
+      "local_sha256": "97083b72e75391e81580dd420775f6773b7fb00e939a4253eec1f494fdedd644",
+      "matches_local": true
+    },
+    {
+      "file": "frontend.py",
+      "remote_sha256": "c305ff2d11f1c9ea008cfbc329260b192bbcc4e38b05dc0fe69316b60bcd663f",
+      "local_sha256": "c305ff2d11f1c9ea008cfbc329260b192bbcc4e38b05dc0fe69316b60bcd663f",
+      "matches_local": true
+    },
+    {
+      "file": "launch.sh",
+      "remote_sha256": "b6bcc0b893fa87dc33a022e79acbde3b64cb493b3dc92d1186f64112c2c67f48",
+      "local_sha256": "b6bcc0b893fa87dc33a022e79acbde3b64cb493b3dc92d1186f64112c2c67f48",
+      "matches_local": true
+    },
+    {
+      "file": "pipeline.py",
+      "remote_sha256": "18f85e00ee1ac76ff44037a57b1a0c470db94480ee7a7e2ae3eb63f471f5a8c9",
+      "local_sha256": "18f85e00ee1ac76ff44037a57b1a0c470db94480ee7a7e2ae3eb63f471f5a8c9",
+      "matches_local": true
+    },
+    {
+      "file": "pipeline_lib.py",
+      "remote_sha256": "b7bcaaad76279b3001aa34421e63294db9c4030bfedbec3e583dbb21dc625333",
+      "local_sha256": "b7bcaaad76279b3001aa34421e63294db9c4030bfedbec3e583dbb21dc625333",
+      "matches_local": true
+    },
+    {
+      "file": "prepare_data.py",
+      "remote_sha256": "bb35c1c2f2b1bd74c14f7b9357f6a7c0f378e8a45ff9489b05a1f1a87a98d364",
+      "local_sha256": "bb35c1c2f2b1bd74c14f7b9357f6a7c0f378e8a45ff9489b05a1f1a87a98d364",
+      "matches_local": true
+    },
+    {
+      "file": "run.sh",
+      "remote_sha256": "14e99077e273326f1c7c039d547e802128bf916d45bab63335e61aa77ec24b61",
+      "local_sha256": "14e99077e273326f1c7c039d547e802128bf916d45bab63335e61aa77ec24b61",
+      "matches_local": true
+    },
+    {
+      "file": "snapshots.py",
+      "remote_sha256": "43c1b1553535c0eccfe304fbebfcd36f6ba2929378ce3dd228d3b2cc54f29b39",
+      "local_sha256": "43c1b1553535c0eccfe304fbebfcd36f6ba2929378ce3dd228d3b2cc54f29b39",
+      "matches_local": true
+    },
+    {
+      "file": "tests/test_preprocess.py",
+      "remote_sha256": "bec0f5b964c6151f374f06a5d729f316b4d4e1e29b01409bcd5d5fc4cb69553a",
+      "local_sha256": "bec0f5b964c6151f374f06a5d729f316b4d4e1e29b01409bcd5d5fc4cb69553a",
+      "matches_local": true
+    },
+    {
+      "file": "tests/test_runtime.py",
+      "remote_sha256": "1e5cf8d895c4b6b2012cf7d5109154adfb8e08e3ab9b64b49dc257c7f6144992",
+      "local_sha256": "1e5cf8d895c4b6b2012cf7d5109154adfb8e08e3ab9b64b49dc257c7f6144992",
+      "matches_local": true
+    },
+    {
+      "file": "verify_gan.py",
+      "remote_sha256": "d09e28624e450b174ce7ffadb5479c7eb2b0600d6f5cfed4a4f1b90e259029ef",
+      "local_sha256": "d09e28624e450b174ce7ffadb5479c7eb2b0600d6f5cfed4a4f1b90e259029ef",
+      "matches_local": true
+    },
+    {
+      "file": "verify_runtime.py",
+      "remote_sha256": "b0012d524405e6713d405daa753ae7321890f86f1b9ad00eb9527e90c799dff8",
+      "local_sha256": "b0012d524405e6713d405daa753ae7321890f86f1b9ad00eb9527e90c799dff8",
+      "matches_local": true
+    }
+  ],
+  "captured_at": "2026-11-16T14:37:05.502590+00:00"
+}

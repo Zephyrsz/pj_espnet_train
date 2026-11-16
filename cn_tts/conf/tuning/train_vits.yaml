@@ -1,0 +1,117 @@
+##########################################################
+#                      TTS MODEL SETTING                 #
+##########################################################
+tts: vits
+tts_conf:
+    generator_type: vits_generator
+    generator_params:
+        hidden_channels: 192
+        out_channels: 1
+        kernel_size: 3
+        dilation_rate: 1
+        num_conv_postnet: 2
+        conv_postnet_kernel_size: 5
+        conv_postnet_filters: 512
+        use_weight_norm: true
+        posterior_encoder_hidden_channels: 192
+        posterior_encoder_kernel_size: 5
+        posterior_encoder_dilation_rate: 1
+        posterior_encoder_dropout_rate: 0.5
+        num_duration_conv_postnet: 2
+        duration_postnet_kernel_size: 5
+        duration_postnet_filters: 256
+        duration_postnet_dropout_probs: 0.5
+        num_speakers: 1
+        auxiliary_channels: 513
+        auxiliary_use_window: true
+        auxiliary_window_size: 2048
+        use_macaron_style_resblock: true
+        use_residual_conv_filter_bank: true
+        use_gc_norm: true
+        posterior_encoder_use_weight_norm: true
+        duration_predictor_filters: 256
+        duration_predictor_kernel_sizes: 3
+        duration_predictor_dropout_probs: 0.5
+        num_mels: 80
+        hidden_act: "mish"
+        hidden_dropout_prob: 0.1
+        initializer_range: 0.02
+        output_attentions: false
+        output_hidden_states: false
+
+    discriminator_type: hifigan_multi_scale_multi_period_discriminator
+    discriminator_params:
+        scales: 1
+        scale_downsample_pooling: "avg"
+        range_start: -1
+        range_end: 1
+        num_mels: 80
+        time_constant_of_decay_window: 12000
+        reduction_factor: 1
+        use_weight_norm: true
+        periods: [2, 3, 5, 7, 11]
+
+    loss_type: vits_loss
+    loss_params:
+        use_mel_loss: true
+        use_feat_loss: true
+        use_dur_loss: true
+        use_kl_loss: true
+        use_adv_loss: true
+        lambda_adv: 1.0
+        lambda_mel: 45.0
+        lambda_feat: 1.0
+        lambda_dur: 1.0
+        lambda_kl: 1.0
+
+    cache_generator_outputs: true
+
+##########################################################
+#            OPTIMIZER & SCHEDULER SETTING               #
+##########################################################
+optim: adamw
+optim_conf:
+    lr: 2.0e-4
+    betas: [0.8, 0.99]
+    eps: 1.0e-9
+    weight_decay: 0.0
+scheduler: exponentiallr
+scheduler_conf:
+    gamma: 0.999875
+
+optim2: adamw
+optim2_conf:
+    lr: 2.0e-4
+    betas: [0.8, 0.99]
+    eps: 1.0e-9
+    weight_decay: 0.0
+scheduler2: exponentiallr
+scheduler2_conf:
+    gamma: 0.999875
+
+##########################################################
+#                OTHER TRAINING SETTING                  #
+##########################################################
+num_iters_per_epoch: 1000
+max_epoch: 500
+accum_grad: 1
+batch_bins: 5000000
+batch_type: numel
+grad_clip: -1
+grad_noise: false
+sort_in_batch: descending
+sort_batch: descending
+num_workers: 4
+use_amp: false
+log_interval: 50
+keep_nbest_models: 10
+num_att_plot: 3
+seed: 777
+patience: null
+unused_parameters: true
+best_model_criterion:
+-   - train
+    - total_count
+    - max
+cudnn_deterministic: false
+cudnn_benchmark: true

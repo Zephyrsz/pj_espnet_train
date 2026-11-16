@@ -1,0 +1,49 @@
+{
+  "source": "/app/tts_tr/data/cn0202",
+  "source_manifest_sha256": "913e9c7ed95edc2fc16dc3fb044f3ca8b83cd1d1389fd775711e3cb2e77710af",
+  "source_utterances": 10298,
+  "corpus": "cn0202",
+  "fs": 22050,
+  "min_duration": 0.4,
+  "max_duration": 25.0,
+  "seed": 777,
+  "normalizer_version": 1,
+  "splits": {
+    "train": {
+      "utterances": 9265,
+      "duration_seconds": 35439.25247165533
+    },
+    "dev": {
+      "utterances": 515,
+      "duration_seconds": 1989.491156462585
+    },
+    "eval": {
+      "utterances": 515,
+      "duration_seconds": 2015.1155555555556
+    }
+  },
+  "excluded_utterances": 3,
+  "included_utterances": 10295,
+  "source_breakdown": {
+    "19": 297,
+    "22": 9998
+  },
+  "gain_adjusted_utterances": 0,
+  "duration_seconds": 39443.85918367347,
+  "files": {
+    "manifest.jsonl": "6e2a8070ddfca3e327ddf89892f0ff787d8a5dde4452d29443908d90494090e4",
+    "rejected.json": "ebdd3473454af3b6d56ec3f6094ce936ebe1c6bd30c9577012fd11a3f96534ee",
+    "train/text": "60d43190284996351c37b69ab66be625706cf037a5e9b56975862b0f906bd489",
+    "train/wav.scp": "a8a5e80dd1d839a7ad32d7978264469a8e42a90c908fcdb385c3f59d962400c5",
+    "train/utt2spk": "b743de5ceae5034742125eda7804c674d7f8ce51ebcd1249ab7f091394cda596",
+    "train/spk2utt": "55f8eec1d9f46a98febd42837a186c2e68036bf7e6cafb9e70a1023525a9c789",
+    "dev/text": "cbb2900bf1f194479403a51faa2c62a10bf50ba448ee29be9646b8f207695279",
+    "dev/wav.scp": "a1a9d55a7418b5495d69c6a5133dc9a05f243ad3e3b8f75d7607e8a7dd29e690",
+    "dev/utt2spk": "01bb2cc3bea68fac8121962f7ad2d3920d5fc6ae09ad498ee271a24e2de38623",
+    "dev/spk2utt": "9a531ff8e5c4c655cdbe19f06c9879cc2164419821384a31dccd983c24e76ac1",
+    "eval/text": "9f9bb1a949b9087b90ccb35710eec78f81157e5f89996af4d0f10094c6b514b4",
+    "eval/wav.scp": "ee9f807026dd66737eb5eeaa94d07c0d5bc6305aec6ab22e965d7c06178125ff",
+    "eval/utt2spk": "73844d925154b03eb08a82933a36404130d0ff24a7aa80875eb74d0d8d01ae2c",
+    "eval/spk2utt": "06952980dfd58362467e91c6d3ba0da8cc7ee33496cb2d2f5dfa512ad6ca3567"
+  }
+}

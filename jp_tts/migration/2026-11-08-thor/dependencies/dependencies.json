@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "captured_date": "2026-11-08",
+  "experiment": "jsut_basic5000_vits_prosody_v1",
+  "purpose": "Dependency inventory and provenance, not a universal install lock",
+  "source_of_truth": [
+    "remote/experiment/experiment.json",
+    "evidence/python-packages.json",
+    "evidence/runtime.json",
+    "evidence/remote-file-manifest.json"
+  ],
+  "open_source": {
+    "espnet": {
+      "url": "https://github.com/espnet/espnet",
+      "commit": "b5b372ab9e065caf8b4f5ee14436b59ca3f28766",
+      "license": "Apache-2.0; remote/upstream/LICENSE",
+      "remote_source": "/app/jp_tts_tr/espnet",
+      "local_external_checkout": "/Users/rgwei/pj/pj_open/espnet",
+      "full_source_copied": false,
+      "tracked_changes": false,
+      "upstream_recipe": "egs2/jsut/tts1/conf/tuning/train_vits.yaml"
+    },
+    "python_groups": {
+      "tensor_runtime": [
+        {
+          "name": "torch",
+          "observed_version": "2.11.0+cu130"
+        },
+        {
+          "name": "torchaudio",
+          "observed_version": "2.11.0+cu130"
+        }
+      ],
+      "numeric_audio": [
+        {
+          "name": "numpy",
+          "observed_version": "2.5.4"
+        },
+        {
+          "name": "scipy",
+          "observed_version": "1.18.1"
+        },
+        {
+          "name": "soundfile",
+          "observed_version": "0.14.0"
+        },
+        {
+          "name": "librosa",
+          "observed_version": "1.0.0"
+        }
+      ],
+      "japanese_frontend": [
+        {
+          "name": "pyopenjtalk",
+          "observed_version": "0.4.1"
+        },
+        {
+          "name": "jaconv",
+          "observed_version": "0.5.0"
+        },
+        {
+          "name": "nltk",
+          "observed_version": "3.10.4"
+        }
+      ],
+      "configuration_observability": [
+        {
+          "name": "PyYAML",
+          "observed_version": "6.0.3"
+        },
+        {
+          "name": "tensorboard",
+          "observed_version": "2.21.0"
+        },
+        {
+          "name": "psutil",
+          "observed_version": "7.2.2"
+        }
+      ],
+      "build": [
+        {
+          "name": "Cython",
+          "observed_version": "3.3.0"
+        },
+        {
+          "name": "setuptools",
+          "observed_version": "81.0.0"
+        },
+        {
+          "name": "pip",
+          "observed_version": "25.2"
+        }
+      ]
+    },
+    "complete_observed_freeze": "dependencies/requirements-thor-observed.txt",
+    "all_observed_packages": "evidence/python-packages.json",
+    "platform_specific": [
+      "CUDA/NVIDIA wheels",
+      "Cython monotonic_align .so",
+      "editable ESPnet path",
+      "Python ABI and OS shared libraries"
+    ],
+    "system": {
+      "observed": "Ubuntu 24.04.4 aarch64, Python 3.12.3, CUDA build 13.0, driver 595.78",
+      "rebuild_prerequisites": [
+        "git",
+        "C/C++ build tools",
+        "Python 3.12 headers and venv",
+        "working NVIDIA driver compatible with target PyTorch build",
+        "libsndfile"
+      ],
+      "thor_vendor_workaround": "remote/environment_scripts/repair_vendor_wheel_tag.py"
+    }
+  },
+  "resources_outside_pip": {
+    "open_jtalk_dictionary": {
+      "path": "/app/jp_tts_tr/.venv/lib/python3.12/site-packages/pyopenjtalk/open_jtalk_dic_utf_8-1.11",
+      "files": [
+        {
+          "path": "/app/jp_tts_tr/.venv/lib/python3.12/site-packages/pyopenjtalk/open_jtalk_dic_utf_8-1.11/rewrite.def",
+          "bytes": 7457,
+          "sha256": "7f7c8dfbfe24092e8a149a9b6e0a3a7f1c2cf37d6c3dc29d1cccc6c004da9c1c"
+        },
+        {
+          "path": "/app/jp_tts_tr/.venv/lib/python3.12/site-packages/pyopenjtalk/open_jtalk_dic_utf_8-1.11/unk.dic",
+          "bytes": 5690,
+          "sha256": "ce97851ecda075914fa3ffe7294a1ab34ee4f6d56ba6bf9197d74143b5dffbfe"
+        },
+        {
+          "path": "/app/jp_tts_tr/.venv/lib/python3.12/site-packages/pyopenjtalk/open_jtalk_dic_utf_8-1.11/COPYING",
+          "bytes": 5865,
+          "sha256": "f4eca42ebd930e2c6e57fca58319d989bebcd1510cb7714b149c50f5425135ea"
+        },
+        {
+          "path": "/app/jp_tts_tr/.venv/lib/python3.12/site-packages/pyopenjtalk/open_jtalk_dic_utf_8-1.11/left-id.def",
+          "bytes": 77672,
+          "sha256": "db1adac8a7f9e5854cd82ea044c85115249206c8181b9d88cf92ae2ee5e87b84"
+        },
+        {
+          "path": "/app/jp_tts_tr/.venv/lib/python3.12/site-packages/pyopenjtalk/open_jtalk_dic_utf_8-1.11/char.bin",
+          "bytes": 262496,
+          "sha256": "888ee94c5a8a7a26d24ab3f1b7155441351954fd51ea06b4a2f78bd742492b2f"
+        },
+        {
+          "path": "/app/jp_tts_tr/.venv/lib/python3.12/site-packages/pyopenjtalk/open_jtalk_dic_utf_8-1.11/sys.dic",
+          "bytes": 103073776,
+          "sha256": "ca57d9029691a70a5dfb99afc2844180256161d7130da65b1a867510e129b9a6"
+        },
+        {
+          "path": "/app/jp_tts_tr/.venv/lib/python3.12/site-packages/pyopenjtalk/open_jtalk_dic_utf_8-1.11/matrix.bin",
+          "bytes": 3792262,
+          "sha256": "62fd16b4f64c851d5dc352ef0d5740c5fc83ddc7c203b2b0b1fc5271969a14ce"
+        },
+        {
+          "path": "/app/jp_tts_tr/.venv/lib/python3.12/site-packages/pyopenjtalk/open_jtalk_dic_utf_8-1.11/right-id.def",
+          "bytes": 77672,
+          "sha256": "db1adac8a7f9e5854cd82ea044c85115249206c8181b9d88cf92ae2ee5e87b84"
+        },
+        {
+          "path": "/app/jp_tts_tr/.venv/lib/python3.12/site-packages/pyopenjtalk/open_jtalk_dic_utf_8-1.11/pos-id.def",
+          "bytes": 1923,
+          "sha256": "3460aa742053085af47cdfc889a1e0e6f557e89b406e501ba81c9ccc286de0c7"
+        }
+      ]
+    },
+    "nltk": [
+      {
+        "path": "/app/jp_tts_tr/cache/nltk_data/corpora/cmudict.zip",
+        "bytes": 896069
+      },
+      {
+        "path": "/app/jp_tts_tr/cache/nltk_data/taggers/averaged_perceptron_tagger_eng.zip",
+        "bytes": 1539115
+      }
+    ],
+    "compiled_alignment": [
+      {
+        "path": "/app/jp_tts_tr/espnet/espnet2/gan_tts/vits/monotonic_align/core.cpython-312-aarch64-linux-gnu.so",
+        "sha256": "2da1322e42a37a9b87bcf437a83957c9b65550cd2397c25fadd254103702489b"
+      },
+      {
+        "path": "/app/jp_tts_tr/espnet/espnet2/gan_tts/vits/monotonic_align/build/lib.linux-aarch64-cpython-312/core.cpython-312-aarch64-linux-gnu.so",
+        "sha256": "2da1322e42a37a9b87bcf437a83957c9b65550cd2397c25fadd254103702489b"
+      }
+    ],
+    "copied_to_local": false,
+    "note": "Hashes/paths inventoried; rebuild binaries on destination, prepare dictionaries and NLTK resources separately"
+  },
+  "training_data": {
+    "source_url": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+    "archive_path": "/app/pj_jp_voice/jsut_ver1.1.zip",
+    "archive_sha256": "081da547f63fd2868184d3a5b488ff325b7ea88464fec2168222b8aeacb20faf",
+    "archive_bytes": 2688749844,
+    "subset": "basic5000",
+    "splits": {
+      "train": {
+        "utterances": 4499,
+        "duration_seconds": 21982.62276643991
+      },
+      "dev": {
+        "utterances": 250,
+        "duration_seconds": 1183.7008616780045
+      },
+      "eval": {
+        "utterances": 251,
+        "duration_seconds": 1233.6436734693877
+      }
+    },
+    "derived_audio_path": "/app/jp_tts_tr/data/jsut_basic5000_v1/wav_22050",
+    "derived_audio_bytes": 1076258558,
+    "sample_rate": 22050,
+    "metadata_local": "remote/data_metadata",
+    "audio_copied_to_local": false,
+    "archive_copied_to_local": false,
+    "licenses": [
+      "remote/licenses/jsut-README_en.txt",
+      "remote/licenses/jsut-README_ja.txt",
+      "remote/licenses/LICENCE.txt"
+    ],
+    "note": "Text and audio terms are separate from ESPnet source license; original terms retained"
+  },
+  "project_recipe": {
+    "remote_release": "/app/jp_tts_tr/scripts/jsut_basic5000-d17a44171cbecf14",
+    "local_archived": "remote/recipe",
+    "local_working": "../../jsut_basic5000",
+    "plan": "remote/recipe/PLAN.md",
+    "environment_setup": "remote/environment_scripts",
+    "frozen_config": "remote/experiment/train.yaml",
+    "native_effective_config": "remote/experiment/config.yaml",
+    "contract": "remote/experiment/experiment.json",
+    "statistics": "remote/experiment/stats",
+    "initialization": "random",
+    "pretrained_model_required": false,
+    "frozen_contract": {
+      "dataset_sha256": "50171c9db98f2f622d046c25079ab76f04c25f757fdb51d7ba927e97ce2b3830",
+      "manifest_sha256": "b1cb495ccbd8c517b99f9dea3a9273c6d22daf7409b5dc597cc00933a324cdb1",
+      "token_sha256": "84479bff3e1cfffdcf73448b29ce2a151432be7f7630930228f5c01f5ec8007c",
+      "espnet_commit": "b5b372ab9e065caf8b4f5ee14436b59ca3f28766",
+      "upstream_sha256": "17f1947eae5f49b0fee73319d64e87d652b6c190abcabcacd69d4b6ea21e4727",
+      "source_sha256": {
+        "pipeline.py": "5fde5bd772b6a8aded7de73377bb0ea73f014df9ce2ba4289c51420310b41321",
+        "pipeline_lib.py": "895c0eff11734b01041a9b95ad0159273b2e214c9002625b29698f9347dce533",
+        "prepare_data.py": "1dc83133afe7bed88069c914c124f94037bbd1981a3b46b115070d5151ee8239"
+      },
+      "runtime": {
+        "python": "3.12.3",
+        "torch": "2.11.0+cu130",
+        "torchaudio": "2.11.0+cu130",
+        "cuda_build": "13.0",
+        "packages": {
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "soundfile": "0.14.0",
+          "PyYAML": "6.0.3",
+          "pyopenjtalk": "0.4.1",
+          "jaconv": "0.5.0",
+          "tensorboard": "2.21.0"
+        }
+      },
+      "subset": "basic5000",
+      "initialization": "random",
+      "g2p": "pyopenjtalk_prosody"
+    }
+  },
+  "training_artifacts": {
+    "resume_epoch": 592,
+    "completed_train_batches": 592000,
+    "required_recovery_path": "/app/jp_tts_tr/exp/jsut_basic5000_vits_prosody_v1/checkpoint.pth",
+    "recovery_downloaded_this_task": false,
+    "large_inventory": "evidence/large-artifacts.json",
+    "checkpoint_validation": "evidence/checkpoint-validation.json",
+    "model_format": "PyTorch .pth; no ONNX training or scheduled ONNX export",
+    "model_only_archives": "Nepoch.pth, milestones/Nepoch.pth, evaluator versions/model.pth",
+    "model_state_includes": [
+      "generator",
+      "discriminator",
+      "mel loss buffers"
+    ],
+    "local_existing_model_integrity": "evidence/local-comparison.json"
+  },
+  "optional_components": {
+    "remote_listening": "../../checkpoint_eval",
+    "local_listening": "../../../tts_web",
+    "historical_pretrained_smoke": "../../environment",
+    "not_required_for_formal_training": [
+      "HTTP frontend",
+      "ONNX/Core ML/ANE runtime",
+      "historical pretrained weights",
+      "pip cache",
+      "Hugging Face model cache from smoke tests"
+    ]
+  },
+  "comparison": "evidence/local-comparison.json",
+  "migration_instructions": "MIGRATION.md",
+  "paths_relative_to": "archive directory containing README.md, except explicit absolute/URL/source-of-truth upstream paths"
+}

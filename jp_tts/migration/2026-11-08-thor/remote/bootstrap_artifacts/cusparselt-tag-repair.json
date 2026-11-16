@@ -1,0 +1,13 @@
+{
+  "package": "nvidia-cusparselt-cu13",
+  "version": "0.8.0",
+  "old_tag": "Tag: py3-none-manylinux2014_sbsa",
+  "corrected_tag": "Tag: py3-none-manylinux2014_aarch64",
+  "elf_machine": "AArch64 (183)",
+  "shared_library_sha256": "20de6b36cbbf5753b26826eec753a2005608e14cbc3bfdd4681138098be86941",
+  "binary_unchanged": true,
+  "modified_files": [
+    "nvidia_cusparselt_cu13-0.8.0.dist-info/WHEEL",
+    "nvidia_cusparselt_cu13-0.8.0.dist-info/RECORD"
+  ]
+}

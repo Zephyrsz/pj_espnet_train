@@ -1,0 +1,9 @@
+--constraint constraints-cpu.txt
+torch==2.11.0
+torchaudio==2.11.0
+numpy==2.5.4
+PyYAML==6.0.2
+soundfile==0.13.1
+pyopenjtalk==0.4.1
+jaconv==0.5.0
+espnet @ https://github.com/espnet/espnet/archive/b5b372ab9e065caf8b4f5ee14436b59ca3f28766.tar.gz

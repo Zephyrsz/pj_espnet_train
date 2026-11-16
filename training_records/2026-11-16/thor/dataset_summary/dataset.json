@@ -1,0 +1,42 @@
+{
+  "source": "/app/pj_jp_voice/jingshanghe",
+  "source_manifest_sha256": "c63ee9f94732545bc256c233dc006d7b98988fb639932bbaa8a3b916ac8bce42",
+  "source_utterances": 6673,
+  "corpus": "jingshanghe",
+  "fs": 22050,
+  "min_duration": 0.5,
+  "max_duration": 30.0,
+  "seed": 777,
+  "splits": {
+    "train": {
+      "utterances": 6004,
+      "duration_seconds": 32498.80820861678
+    },
+    "dev": {
+      "utterances": 336,
+      "duration_seconds": 1814.2792290249433
+    },
+    "eval": {
+      "utterances": 333,
+      "duration_seconds": 1844.3770975056689
+    }
+  },
+  "excluded_utterances": 0,
+  "gain_adjusted_utterances": 6,
+  "duration_seconds": 36157.464535147396,
+  "files": {
+    "manifest.jsonl": "a7bfb4f95c0d5298ba208a2379b5e91049edec8a79dc191990a769c991a5170a",
+    "train/text": "7fe0df3d7ad1e2a6aff98be6de4ef2b8fdfc8221b7008c9b8d5df62e35f3457d",
+    "train/wav.scp": "d7f1680a4f103c4b21c0921162139251c6d8157461241f84dcb8068af440ae35",
+    "train/utt2spk": "4ba151e8fb8d04658a401fe03e059ae11351ac5fc50e1e21a53a8997f70e99f5",
+    "train/spk2utt": "4e16f5bbd786286703951da4c34254ece4043a7dfebe06d45e56bde7c9614c8c",
+    "dev/text": "b9bd79fd33143ba787a52406af7b51d14bf2620438bd879a07b89267f4502721",
+    "dev/wav.scp": "4a0f6e0574729bb6a90cd71e51316edaf3d3cda9f681fea929c5f3e6a0278555",
+    "dev/utt2spk": "97763a1cdffb3af0b6a88067f0e6ca5317fe011009ddbff2ae3c7e1cc5becd5a",
+    "dev/spk2utt": "93f3519b8c8b68fa19b12b840ae077653be563ea9b0d44df406491b248bda4ae",
+    "eval/text": "ab7cc1f505cbb3d6fa2f7806ab5c5d392c33a547392cd83ddce0006b7962b390",
+    "eval/wav.scp": "e7eb1e9eb0cb72552e310a90f9a230b9020a462077a7cdb06d93b53c1880c8d9",
+    "eval/utt2spk": "0faa3d5033f1c1800c17b163da3c438bfcc576d27b53d920fe1823fb16a0b644",
+    "eval/spk2utt": "8e3e77ee0af04393fbecbeadd1847bd0b1c1375fc2f703461da6fedfa5dbd327"
+  }
+}

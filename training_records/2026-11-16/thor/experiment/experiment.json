@@ -1,0 +1,296 @@
+{
+  "config": {
+    "tts": "vits",
+    "tts_conf": {
+      "generator_type": "vits_generator",
+      "generator_params": {
+        "hidden_channels": 192,
+        "spks": -1,
+        "global_channels": -1,
+        "segment_size": 32,
+        "text_encoder_attention_heads": 2,
+        "text_encoder_ffn_expand": 4,
+        "text_encoder_blocks": 6,
+        "text_encoder_positionwise_layer_type": "conv1d",
+        "text_encoder_positionwise_conv_kernel_size": 3,
+        "text_encoder_positional_encoding_layer_type": "rel_pos",
+        "text_encoder_self_attention_layer_type": "rel_selfattn",
+        "text_encoder_activation_type": "swish",
+        "text_encoder_normalize_before": true,
+        "text_encoder_dropout_rate": 0.1,
+        "text_encoder_positional_dropout_rate": 0.0,
+        "text_encoder_attention_dropout_rate": 0.1,
+        "use_macaron_style_in_text_encoder": true,
+        "use_conformer_conv_in_text_encoder": false,
+        "text_encoder_conformer_kernel_size": -1,
+        "decoder_kernel_size": 7,
+        "decoder_channels": 512,
+        "decoder_upsample_scales": [
+          8,
+          8,
+          2,
+          2
+        ],
+        "decoder_upsample_kernel_sizes": [
+          16,
+          16,
+          4,
+          4
+        ],
+        "decoder_resblock_kernel_sizes": [
+          3,
+          7,
+          11
+        ],
+        "decoder_resblock_dilations": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "use_weight_norm_in_decoder": true,
+        "posterior_encoder_kernel_size": 5,
+        "posterior_encoder_layers": 16,
+        "posterior_encoder_stacks": 1,
+        "posterior_encoder_base_dilation": 1,
+        "posterior_encoder_dropout_rate": 0.0,
+        "use_weight_norm_in_posterior_encoder": true,
+        "flow_flows": 4,
+        "flow_kernel_size": 5,
+        "flow_base_dilation": 1,
+        "flow_layers": 4,
+        "flow_dropout_rate": 0.0,
+        "use_weight_norm_in_flow": true,
+        "use_only_mean_in_flow": true,
+        "stochastic_duration_predictor_kernel_size": 3,
+        "stochastic_duration_predictor_dropout_rate": 0.5,
+        "stochastic_duration_predictor_flows": 4,
+        "stochastic_duration_predictor_dds_conv_layers": 3
+      },
+      "discriminator_type": "hifigan_multi_scale_multi_period_discriminator",
+      "discriminator_params": {
+        "scales": 1,
+        "scale_downsample_pooling": "AvgPool1d",
+        "scale_downsample_pooling_params": {
+          "kernel_size": 4,
+          "stride": 2,
+          "padding": 2
+        },
+        "scale_discriminator_params": {
+          "in_channels": 1,
+          "out_channels": 1,
+          "kernel_sizes": [
+            15,
+            41,
+            5,
+            3
+          ],
+          "channels": 128,
+          "max_downsample_channels": 1024,
+          "max_groups": 16,
+          "bias": true,
+          "downsample_scales": [
+            2,
+            2,
+            4,
+            4,
+            1
+          ],
+          "nonlinear_activation": "LeakyReLU",
+          "nonlinear_activation_params": {
+            "negative_slope": 0.1
+          },
+          "use_weight_norm": true,
+          "use_spectral_norm": false
+        },
+        "follow_official_norm": false,
+        "periods": [
+          2,
+          3,
+          5,
+          7,
+          11
+        ],
+        "period_discriminator_params": {
+          "in_channels": 1,
+          "out_channels": 1,
+          "kernel_sizes": [
+            5,
+            3
+          ],
+          "channels": 32,
+          "downsample_scales": [
+            3,
+            3,
+            3,
+            3,
+            1
+          ],
+          "max_downsample_channels": 1024,
+          "bias": true,
+          "nonlinear_activation": "LeakyReLU",
+          "nonlinear_activation_params": {
+            "negative_slope": 0.1
+          },
+          "use_weight_norm": true,
+          "use_spectral_norm": false
+        }
+      },
+      "generator_adv_loss_params": {
+        "average_by_discriminators": false,
+        "loss_type": "mse"
+      },
+      "discriminator_adv_loss_params": {
+        "average_by_discriminators": false,
+        "loss_type": "mse"
+      },
+      "feat_match_loss_params": {
+        "average_by_discriminators": false,
+        "average_by_layers": false,
+        "include_final_outputs": true
+      },
+      "mel_loss_params": {
+        "fs": 22050,
+        "n_fft": 1024,
+        "hop_length": 256,
+        "win_length": null,
+        "window": "hann",
+        "n_mels": 80,
+        "fmin": 0,
+        "fmax": null,
+        "log_base": null
+      },
+      "lambda_adv": 1.0,
+      "lambda_mel": 45.0,
+      "lambda_feat_match": 2.0,
+      "lambda_dur": 1.0,
+      "lambda_kl": 1.0,
+      "sampling_rate": 22050,
+      "cache_generator_outputs": true,
+      "plot_pred_mos": false,
+      "mos_pred_tool": "utmos"
+    },
+    "optim": "adamw",
+    "optim_conf": {
+      "lr": 0.0002,
+      "betas": [
+        0.8,
+        0.99
+      ],
+      "eps": 1e-09,
+      "weight_decay": 0.0
+    },
+    "scheduler": "exponentiallr",
+    "scheduler_conf": {
+      "gamma": 0.9999374980467529
+    },
+    "optim2": "adamw",
+    "optim2_conf": {
+      "lr": 0.0002,
+      "betas": [
+        0.8,
+        0.99
+      ],
+      "eps": 1e-09,
+      "weight_decay": 0.0
+    },
+    "scheduler2": "exponentiallr",
+    "scheduler2_conf": {
+      "gamma": 0.9999374980467529
+    },
+    "generator_first": false,
+    "num_iters_per_epoch": 500,
+    "max_epoch": 1200,
+    "accum_grad": 1,
+    "batch_bins": 1500000,
+    "batch_type": "numel",
+    "grad_clip": -1,
+    "grad_noise": false,
+    "sort_in_batch": "descending",
+    "sort_batch": "descending",
+    "num_workers": 4,
+    "use_amp": false,
+    "log_interval": 50,
+    "keep_nbest_models": 6,
+    "num_att_plot": 0,
+    "seed": 777,
+    "patience": null,
+    "unused_parameters": true,
+    "best_model_criterion": [
+      [
+        "train",
+        "total_count",
+        "max"
+      ]
+    ],
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false,
+    "token_list": "/app/jp_tts_tr/data/jingshanghe_v1/tokens.txt",
+    "token_type": "phn",
+    "cleaner": "jaconv",
+    "g2p": "pyopenjtalk_prosody",
+    "use_preprocessor": true,
+    "feats_extract": "linear_spectrogram",
+    "feats_extract_conf": {
+      "n_fft": 1024,
+      "hop_length": 256,
+      "win_length": null
+    },
+    "normalize": null,
+    "pitch_extract": null,
+    "pitch_normalize": null,
+    "energy_extract": null,
+    "energy_normalize": null,
+    "init_param": [],
+    "ignore_init_mismatch": false,
+    "valid_batch_type": "numel",
+    "valid_batch_bins": 750000,
+    "train_dtype": "float32",
+    "use_tensorboard": true,
+    "use_wandb": false,
+    "use_matplotlib": false
+  },
+  "contract": {
+    "dataset_sha256": "147f32493107ae32d64db932b5bbcd51f4e663dc1a5e40425452aed451a230b2",
+    "manifest_sha256": "a7bfb4f95c0d5298ba208a2379b5e91049edec8a79dc191990a769c991a5170a",
+    "token_sha256": "84479bff3e1cfffdcf73448b29ce2a151432be7f7630930228f5c01f5ec8007c",
+    "espnet_commit": "b5b372ab9e065caf8b4f5ee14436b59ca3f28766",
+    "upstream_sha256": "17f1947eae5f49b0fee73319d64e87d652b6c190abcabcacd69d4b6ea21e4727",
+    "source_sha256": {
+      "pipeline.py": "1060373c2a2e27525ed5031e8cabb86ffda3430cf34bca5378bf7e7d56c92e77",
+      "pipeline_lib.py": "fd8622a5de7a0508a3918a75914853c99eae4746eb143629ff501e1eda82db25",
+      "prepare_data.py": "4d2cc13bcd84835599f1134bbd1accc20e2de9774166b39e07be793798769663",
+      "snapshots.py": "eb031fbcbc8f4fc3e868194fec0840386d08855011c019dd9616c277777c3dff"
+    },
+    "runtime": {
+      "python": "3.12.3",
+      "torch": "2.11.0+cu130",
+      "torchaudio": "2.11.0+cu130",
+      "cuda_build": "13.0",
+      "packages": {
+        "numpy": "2.5.4",
+        "scipy": "1.18.1",
+        "soundfile": "0.14.0",
+        "PyYAML": "6.0.3",
+        "pyopenjtalk": "0.4.1",
+        "jaconv": "0.5.0",
+        "tensorboard": "2.21.0"
+      }
+    },
+    "corpus": "jingshanghe",
+    "source_manifest_sha256": "c63ee9f94732545bc256c233dc006d7b98988fb639932bbaa8a3b916ac8bce42",
+    "initialization": "random",
+    "g2p": "pyopenjtalk_prosody"
+  }
+}

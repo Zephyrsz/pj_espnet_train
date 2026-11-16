@@ -1,0 +1,78 @@
+{
+  "host": "thor",
+  "architecture": "aarch64",
+  "user": "ubuntu",
+  "root": "/app/jp_tts_tr",
+  "release": "/app/jp_tts_tr/scripts/jingshanghe-64f93c48e3d057a8",
+  "experiment": "jingshanghe_vits_prosody_v1",
+  "processes": [],
+  "missing_optional_files": [
+    "/app/jp_tts_tr/reports/requirements.freeze.txt",
+    "/app/jp_tts_tr/reports/pip-check.txt",
+    "/app/jp_tts_tr/reports/espnet.commit",
+    "/app/jp_tts_tr/reports/constraints.txt"
+  ],
+  "local_comparison": [
+    {
+      "file": "PLAN.md",
+      "remote_sha256": "305a679560c1d932336bcb6033af1d43626451169d7946400191c4162c8590d9",
+      "local_sha256": "67f72ee9e70d07d95888c60f346e06eb0c2f5b1b53cf8449f2e259380a5bc8dc",
+      "matches_local": false
+    },
+    {
+      "file": "README.md",
+      "remote_sha256": "f26385e2523e80feec7f76b45c80181e321fffe98b484dc316c08fbb2233c8f7",
+      "local_sha256": "0154d01f4fa91216e8ee1c1f4e28ba7087b5b6096ea2a09277a783b63e8ecc8a",
+      "matches_local": false
+    },
+    {
+      "file": "deploy.py",
+      "remote_sha256": "c2959f2f66eed5dc462083dda9d2070b6abab229f658b88da9cfe0fce42bcd63",
+      "local_sha256": "c2959f2f66eed5dc462083dda9d2070b6abab229f658b88da9cfe0fce42bcd63",
+      "matches_local": true
+    },
+    {
+      "file": "launch.sh",
+      "remote_sha256": "1a946bb26c7fcb3ee054d2505e0daf3ca3ddda9a018622578adfbbaab55bc443",
+      "local_sha256": "1a946bb26c7fcb3ee054d2505e0daf3ca3ddda9a018622578adfbbaab55bc443",
+      "matches_local": true
+    },
+    {
+      "file": "pipeline.py",
+      "remote_sha256": "1060373c2a2e27525ed5031e8cabb86ffda3430cf34bca5378bf7e7d56c92e77",
+      "local_sha256": "1060373c2a2e27525ed5031e8cabb86ffda3430cf34bca5378bf7e7d56c92e77",
+      "matches_local": true
+    },
+    {
+      "file": "pipeline_lib.py",
+      "remote_sha256": "fd8622a5de7a0508a3918a75914853c99eae4746eb143629ff501e1eda82db25",
+      "local_sha256": "fd8622a5de7a0508a3918a75914853c99eae4746eb143629ff501e1eda82db25",
+      "matches_local": true
+    },
+    {
+      "file": "prepare_data.py",
+      "remote_sha256": "4d2cc13bcd84835599f1134bbd1accc20e2de9774166b39e07be793798769663",
+      "local_sha256": "4d2cc13bcd84835599f1134bbd1accc20e2de9774166b39e07be793798769663",
+      "matches_local": true
+    },
+    {
+      "file": "run.sh",
+      "remote_sha256": "cdd28f30ea7b775f354e5317a879a8514c01ef6b5ef5f9ca68a049bffdb34852",
+      "local_sha256": "cdd28f30ea7b775f354e5317a879a8514c01ef6b5ef5f9ca68a049bffdb34852",
+      "matches_local": true
+    },
+    {
+      "file": "snapshots.py",
+      "remote_sha256": "eb031fbcbc8f4fc3e868194fec0840386d08855011c019dd9616c277777c3dff",
+      "local_sha256": "eb031fbcbc8f4fc3e868194fec0840386d08855011c019dd9616c277777c3dff",
+      "matches_local": true
+    },
+    {
+      "file": "tests/test_recipe.py",
+      "remote_sha256": "6e647e02cc38755692f28d537d08c5ec60c5560c4e3cc0a14a8b2d6e3e78c923",
+      "local_sha256": "6e647e02cc38755692f28d537d08c5ec60c5560c4e3cc0a14a8b2d6e3e78c923",
+      "matches_local": true
+    }
+  ],
+  "captured_at": "2026-11-16T14:37:05.502351+00:00"
+}

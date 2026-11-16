@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-01T23:27:37.237449+00:00",
+  "espnet_commit": "b5b372ab9e065caf8b4f5ee14436b59ca3f28766",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu130",
+  "torchaudio": "2.11.0+cu130",
+  "cuda_build": "13.0",
+  "free_gb": 297.81,
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0",
+    "PyYAML": "6.0.3",
+    "pyopenjtalk": "0.4.1",
+    "jaconv": "0.5.0",
+    "tensorboard": "2.21.0"
+  },
+  "gpu": "NVIDIA Thor",
+  "capability": [
+    11,
+    0
+  ],
+  "gpu_total_gb": 131.856990208
+}

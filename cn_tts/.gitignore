@@ -1,0 +1,27 @@
+# Local data and generated runtime files are not source code.
+data/
+reports/
+dist/
+.venv/
+venv/
+.test_deps/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.DS_Store
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.safetensors
+*.wav
+*.flac
+*.mp3
+*.npz
+*.npy
+*.tar.gz
+*.zip
+*.log
+connect.cfg
+.env
+.env.*

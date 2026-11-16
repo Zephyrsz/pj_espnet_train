@@ -1,0 +1,22 @@
+{
+  "label": "200k · 里程碑",
+  "epoch": 200,
+  "steps": 200000,
+  "source_model": "/app/jp_tts_tr/exp/jsut_basic5000_vits_prosody_v1/milestones/200epoch.pth",
+  "source_sha256": "115c70c80a1d28208d5787ec481778122bdc7b748cbcb9c8cb5d90bbbc6cf6e8",
+  "experiment": "jsut_basic5000_vits_prosody_v1",
+  "sample_rate": 22050,
+  "g2p": "pyopenjtalk_prosody",
+  "token_count": 46,
+  "espnet_commit": "b5b372ab9e065caf8b4f5ee14436b59ca3f28766",
+  "source_mtime": "2026-11-04T01:48:51.714362+00:00",
+  "id": "jsut-200k",
+  "created_at": "2026-11-04T22:57:39.603196+00:00",
+  "files": {
+    "tokens.txt": "84479bff3e1cfffdcf73448b29ce2a151432be7f7630930228f5c01f5ec8007c",
+    "environment.json": "1cdad33d8475a205a9d9fbe3f4f244e03f4509fe7e8712d26d49417796ef31e7",
+    "model.pth": "115c70c80a1d28208d5787ec481778122bdc7b748cbcb9c8cb5d90bbbc6cf6e8",
+    "config.yaml": "7a4c8bd0e9e50468c564690562e64330168a851d86d3768c2b5ad45be397a0c5",
+    "experiment.json": "cadd94348d5136215ad479663999eb7718d1abdabad713079e999386f6a48a25"
+  }
+}

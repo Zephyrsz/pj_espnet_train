@@ -1,0 +1,18 @@
+{
+  "epoch": 800,
+  "train_batches": 400000,
+  "optimizers": [
+    {
+      "min": 400000.0,
+      "max": 400000.0
+    },
+    {
+      "min": 400000.0,
+      "max": 400000.0
+    }
+  ],
+  "checked_at": "2026-11-16T11:49:59.018454+00:00",
+  "chunk_wall_seconds": 1557.296924950555,
+  "chunk_batches": 5000,
+  "wall_seconds_per_batch_including_validation": 0.311459384990111
+}

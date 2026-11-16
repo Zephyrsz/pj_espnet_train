@@ -1,0 +1,10 @@
+.venv/
+.python-version
+data/
+models/
+manual_snapshots/
+reports/
+runtime.json
+__pycache__/
+*.py[cod]
+.runtime/
