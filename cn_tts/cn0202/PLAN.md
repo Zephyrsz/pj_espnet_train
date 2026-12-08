@@ -39,3 +39,9 @@ The user confirmed that both merged sources contain the same target voice and au
 ## Stage budget change — 2026-11-15
 
 At the user’s request, the Chinese launch-stage target is now800 scheduling epochs /400,000 updates, matching the Japanese stage budget. The existing immutable configuration already allows1200 epochs /600,000 updates, so the model, optimizer, scheduler and dataset contracts do not change. The supervisor is relaunched with `CUDA_VISIBLE_DEVICES=5` and `--until-epoch 800`, restoring full optimizer/scheduler state from the latest verified checkpoint. A later extension to600k uses `--until-epoch 1200` after the running supervisor exits; do not launch overlapping trainers. The600k upper bound is available, not automatically scheduled. See `reports/target400k-change.json` and `reports/target400k-verified.json`.
+
+## Frontend version 2 — 2026-12-07
+
+Listening in the iOS client showed wrong readings of polyphonic characters. The cause is in the labels: `pypinyin_g2p_phone` reads 银行行长 as `yin2 xing2 xing2 zhang3`, so the first experiment was trained on phones that disagree with the audio wherever pypinyin lacks a phrase. The frontend now takes dictionary phrases first, g2pW for other characters when pypinyin lists the reading, and writes phones during `prepare` (README, "Chinese frontend"). The model, optimizer and schedule are unchanged.
+
+Not done by this change: no data has been prepared with version 2 and nothing has been trained. `cn0202_vits_phone_confirmed_v1` and its snapshots remain version 1. A new run needs `bootstrap.sh` on the server for the g2pW dependencies, then `prepare` with new `--data-name` and `--name`. The token list is rebuilt from the corpus and may differ from the 190 tokens of version 1, which also matters to clients that embed the token table.

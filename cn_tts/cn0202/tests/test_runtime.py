@@ -32,6 +32,8 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(config['scheduler_conf'],config['scheduler2_conf'])
         self.assertEqual(config['init_param'],[])
         self.assertEqual(config['keep_nbest_models'],6)
+        # Training text is phones already; ESPnet must not convert it again.
+        self.assertEqual((config['token_type'],config['g2p'],config['cleaner']),('phn',None,None))
         with self.assertRaisesRegex(ValueError,'init_param'):
             lib.make_config({**upstream,'init_param':['foreign.pth']},'/new/tokens.txt')
 
@@ -64,6 +66,8 @@ class SnapshotTests(unittest.TestCase):
             out=snap.publish_snapshot(exp,data,epoch=1,iters=500,save_recovery=True)
             meta=json.loads((out/'manifest.json').read_text())
             self.assertEqual((meta['epoch'],meta['steps']),(1,500))
+            self.assertEqual(meta['g2p'],'g2pw_phrases_v1')
+            self.assertIn('phoneme_text',meta['normalization'])
             self.assertEqual(yaml.safe_load((out/'config.yaml').read_text())['token_list'],['<blank>','<unk>','a','<sos/eos>'])
             self.assertFalse(yaml.safe_load((out/'config.yaml').read_text())['resume'])
             self.assertFalse((out/'checkpoint.pth').exists())

@@ -9,6 +9,8 @@ if [[ ! -x "$CN_TTS_ROOT/.venv/bin/python" ]]; then
     exit 1
 fi
 export HF_HOME="$CN_TTS_ROOT/cache/huggingface"
+# bootstrap.sh cached the frontend tokenizer; never wait on the network during a run.
+export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}
 export NLTK_DATA="$CN_TTS_ROOT/cache/nltk_data"
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-2}
 export PYTHONUNBUFFERED=1

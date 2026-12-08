@@ -20,8 +20,7 @@ def main():
     import soundfile as sf
     import torch
     import yaml
-    from frontend import normalize_text
-    from espnet2.text.phoneme_tokenizer import PhonemeTokenizer
+    from frontend import phonemes
     from snapshots import inspect_checkpoint,publish_snapshot
     from prepare_data import write_json,sha256
     torch.set_num_threads(2)
@@ -35,18 +34,18 @@ def main():
     write_json(exp/'experiment.json',dict(synthetic_integration_only=True,real_config_sha256=sha256(real/'train.yaml')))
     (exp/'environment.json').write_text((real/'environment.json').read_text())
     tokens=Path(config['token_list']).read_text();(stage/'tokens.txt').write_text(tokens)
-    tokenizer=PhonemeTokenizer(g2p_type='pypinyin_g2p_phone');vocabulary=len(tokens.splitlines())
+    vocabulary=len(tokens.splitlines())
     command=[sys.executable,'-m','espnet2.bin.gan_tts_train','--config',str(exp/'train.yaml'),
              '--ngpu','1','--output_dir',str(exp),'--resume','true']
     for phase,count in [('train',4),('valid',2)]:
         folder=stage/phase;folder.mkdir(exist_ok=True)
         texts=[];wavs=[];text_shapes=[];speech_shapes=[]
         for i in range(count):
-            uid=f'{phase}{i}';samples=22050;text=normalize_text('你好，我们一起学习中文。')
+            uid=f'{phase}{i}';samples=22050;phones=phonemes('你好，我们一起学习中文。');text=' '.join(phones)
             audio=.1*np.sin(2*np.pi*(220+i*30)*np.arange(samples)/22050)
             wav=folder/(uid+'.wav');sf.write(wav,audio,22050,subtype='PCM_16')
             texts.append(f'{uid} {text}\n');wavs.append(f'{uid} {wav}\n')
-            text_shapes.append(f'{uid} {len(tokenizer.text2tokens(text))},{vocabulary}\n')
+            text_shapes.append(f'{uid} {len(phones)},{vocabulary}\n')
             speech_shapes.append(f'{uid} {samples}\n')
         for name,lines in [('text',texts),('wav.scp',wavs),('text_shape.phn',text_shapes),('speech_shape',speech_shapes)]:
             (folder/name).write_text(''.join(lines))
@@ -66,7 +65,7 @@ def main():
     from espnet2.bin.tts_inference import Text2Speech
     synth=Text2Speech(train_config=snapshot/'config.yaml',model_file=snapshot/'model.pth',device='cpu')
     with torch.inference_mode():
-        wav=synth(normalize_text('你好。'),decode_conf={'max_len':32})['wav'].cpu().numpy()
+        wav=synth(' '.join(phonemes('你好。')),decode_conf={'max_len':32})['wav'].cpu().numpy()
     assert len(wav) and np.isfinite(wav).all()
     sf.write(stage/'synthetic-smoke.wav',wav,22050,subtype='PCM_16')
     result=dict(synthetic_integration_only=True,checkpoints=reports,portable_snapshot=str(snapshot),

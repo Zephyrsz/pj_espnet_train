@@ -22,7 +22,21 @@ export OMP_NUM_THREADS=2 MAX_JOBS=4 CMAKE_BUILD_PARALLEL_LEVEL=4
 python -m pip install --upgrade 'pip==25.2' 'setuptools>=77.0.3,<82' wheel Cython
 python -m pip install 'torch==2.11.0+cu130' 'torchaudio==2.11.0+cu130' --index-url https://download.pytorch.org/whl/cu130
 printf 'torch==2.11.0+cu130\ntorchaudio==2.11.0+cu130\n' > reports/constraints.txt
-python -m pip install -c reports/constraints.txt -e './espnet[train,tts]' 'cn2an==0.5.23' psutil
+python -m pip install -c reports/constraints.txt -e './espnet[train,tts]' 'cn2an==0.5.23' 'g2pw==0.1.2' onnxruntime psutil
+# Polyphone model for the Chinese frontend (about 600 MB) and its tokenizer.
+# Set HF_ENDPOINT to a mirror if huggingface.co is unreachable from this server.
+G2PW_MODEL_DIR=${G2PW_MODEL_DIR:-$ROOT/cache/g2pw/G2PWModel}
+if [[ ! -f "$G2PW_MODEL_DIR/version" ]]; then
+    mkdir -p "$(dirname "$G2PW_MODEL_DIR")"
+    archive="$ROOT/cache/g2pw/G2PWModel-v2-onnx.zip"
+    curl -fL --retry 3 -o "$archive" "${HF_ENDPOINT:-https://huggingface.co}/YC-Chen/g2pW/resolve/main/G2PWModel-v2-onnx.zip"
+    test "$(sha256sum "$archive" | cut -d ' ' -f 1)" = 699f3c1fd7fb0e2c2d49ed2486826fd5bff233fee7759350a91c3b49aedc4ed2
+    stage=$(mktemp -d "$ROOT/cache/g2pw/.stage.XXXXXX")
+    python -c 'import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$archive" "$stage"
+    mv "$stage/G2PWModel" "$G2PW_MODEL_DIR"
+    rmdir "$stage"
+fi
+python -c "from transformers import BertTokenizer; BertTokenizer.from_pretrained('bert-base-chinese')"
 python -m nltk.downloader -d "$NLTK_DATA" averaged_perceptron_tagger_eng cmudict
 (cd espnet/espnet2/gan_tts/vits/monotonic_align && python setup.py build_ext --inplace)
 python -m pip check > reports/pip-check.txt

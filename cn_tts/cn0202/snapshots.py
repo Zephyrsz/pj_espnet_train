@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
+from frontend import G2P, G2PW_VERSION
 from prepare_data import sha256,write_json
 
 SNAPSHOT_EPOCHS = (1,2,10,20,50,100,200,300,400,600,800,1000,1200)
@@ -96,7 +97,7 @@ def publish_snapshot(exp,data,*,epoch,iters,save_recovery=False):
         write_json(staging/'manifest.json',dict(id=version,label=f'cn0202 · {epoch*iters:,} updates',
                    epoch=epoch,steps=epoch*iters,experiment=exp.name,source_model=str(model),
                    source_sha256=files['model.pth'],files=files,token_count=len(tokens),
-                   sample_rate=22050,g2p='pypinyin_g2p_phone',normalization='Call bundled frontend.normalize_text before Text2Speech; requires cn2an==0.5.23',
+                   sample_rate=22050,g2p=G2P,normalization=f'Pass bundled frontend.phoneme_text(text) to Text2Speech; requires cn2an==0.5.23, g2pw=={G2PW_VERSION} and its model (G2PW_MODEL_DIR)',
                    created_at=datetime.now(timezone.utc).isoformat(),recovery_checkpoint=recovery))
         staging.rename(out)
     finally:

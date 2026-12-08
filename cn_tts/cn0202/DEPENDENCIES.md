@@ -4,7 +4,8 @@
 |---|---|---|
 | Open-source training framework | remote `espnet/`, commit b5b372ab9e065caf8b4f5ee14436b59ca3f28766 | Fetch that commit from espnet/espnet; do not copy a Thor ARM64 environment to this x86_64 server. |
 | GPU runtime | Python3.12; torch2.11.0+cu130; torchaudio2.11.0+cu130; NVIDIA driver580.126.09 observed | Rebuild a venv on destination; CUDA wheel support and GPU memory must be verified there. |
-| Frontend / numeric normalization | ESPnet `pypinyin<=0.44.0`; cn2an0.5.23 | Actual resolved versions in `reports/requirements.freeze.txt`; keep normalization consistent with snapshots. |
+| Frontend / numeric normalization | ESPnet `pypinyin<=0.44.0`; cn2an0.5.23; g2pw0.1.2 with onnxruntime | Actual resolved versions in `reports/requirements.freeze.txt`; keep normalization consistent with snapshots. |
+| Polyphone model | `cache/g2pw/G2PWModel` (`G2PWModel-v2-onnx.zip`, sha256 699f3c1f…4ed2) and the `bert-base-chinese` tokenizer under `cache/huggingface` | Downloaded by `bootstrap.sh`; not part of the recipe bundle or snapshots. Copy both caches or download again. |
 | Alignment extension | `espnet/espnet2/gan_tts/vits/monotonic_align/core*.so` | Recompile with destination Python/NumPy; do not move binary extensions between platforms. |
 | Other packages | `bootstrap.sh`; observed `reports/requirements.freeze.txt` | Bootstrap installs training/TTS extras, records pip check and exact package versions. |
 | Raw training corpus | `/app/tts_tr/data/cn0202/{wav,transcript_utf8.txt,merge_manifest.jsonl,merge_report.json}` | User-provided inputs; source fingerprint in `reports/source-audit.json`. Never overwrite originals. |

@@ -8,6 +8,23 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
+
+class FakeG2PW:
+    """Stands in for the 600 MB g2pW model: fixed readings for chosen characters."""
+    def __init__(self,readings=None): self.readings=readings or {}
+    def __call__(self,sentences): return [[self.readings.get(c) for c in s] for s in sentences]
+
+
+def setUpModule():
+    import frontend
+    frontend._converter=FakeG2PW()
+
+
+def tearDownModule():
+    import frontend
+    frontend._converter=None
+
+
 class PreprocessTests(unittest.TestCase):
     def test_normalizer_numbers_punctuation_and_unsupported_english(self):
         from frontend import normalize_text
@@ -17,6 +34,40 @@ class PreprocessTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Latin'):
             normalize_text('英语color。')
         with self.assertRaises(ValueError): normalize_text('😀')
+
+    def test_phrase_dictionary_then_context_then_single_character(self):
+        from frontend import phonemes,phoneme_text
+        context=FakeG2PW({'行':'xing2','长':'chang2','得':'de5'})
+        # 银行 is a dictionary phrase, so the context model cannot change it.
+        self.assertEqual(phonemes('银行很长。',context),['in2','h','ang2','h','en3','ch','ang2','。'])
+        # 行长 is not a phrase: the dictionary alone reads it xing2 zhang3.
+        self.assertEqual(phonemes('行长'),['x','ing2','zh','ang3'])
+        self.assertEqual(phonemes('行长',FakeG2PW({'行':'hang2'})),['h','ang2','zh','ang3'])
+        self.assertEqual(phonemes('银行行长',FakeG2PW({'行':'hang2'})),['in2','h','ang2','h','ang2','zh','ang3'])
+        # The neutral tone has no digit, as in the original phone inventory.
+        self.assertEqual(phonemes('说得对',context),['sh','uo1','d','e','d','uei4'])
+        self.assertEqual(phoneme_text('你好。'),'n i3 h ao3 。')
+
+    def test_context_reading_unknown_to_the_dictionary_is_ignored(self):
+        import frontend
+        before=frontend.STATS['g2pW reading unknown to pypinyin']
+        self.assertEqual(frontend.phonemes('很长',FakeG2PW({'长':'jue2'})),['h','en3','zh','ang3'])
+        self.assertEqual(frontend.STATS['g2pW reading unknown to pypinyin'],before+1)
+
+    def test_numbers_and_repeated_marks_keep_the_original_symbols(self):
+        from frontend import phonemes
+        self.assertEqual(phonemes('40年……好？！'),['s','i4','sh','i2','n','ian2','。。。。。。','h','ao3','？！'])
+        self.assertEqual(phonemes('绿色战略'),['l','v4','s','e4','zh','an4','l','ve4'])
+
+    def test_missing_model_is_reported_instead_of_downloaded(self):
+        import frontend,os
+        saved,frontend._converter=frontend._converter,None
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                os.environ['G2PW_MODEL_DIR']=tmp
+                with self.assertRaisesRegex(FileNotFoundError,'bootstrap'): frontend.phonemes('你好')
+        finally:
+            os.environ.pop('G2PW_MODEL_DIR',None);frontend._converter=saved
 
     def fixture(self,p):
         import numpy as np,soundfile as sf
@@ -40,6 +91,12 @@ class PreprocessTests(unittest.TestCase):
             report=d.prepare(src,out,expected_count=60,expected_source_sha256=digest)
             self.assertEqual(report['source_utterances'],60)
             self.assertEqual(sum(x['utterances'] for x in report['splits'].values()),60)
+            self.assertEqual((report['g2p'],report['frontend_version']),('g2pw_phrases_v1',2))
+            # ESPnet is given phones; the manifest keeps the characters for review.
+            texts=dict(line.rstrip('\n').split(' ',1) for split in ('train','dev','eval') for line in (out/split/'text').read_text().splitlines())
+            self.assertEqual(texts['cn0202_000001'],'d i4 i1 j ü4 c e4 sh i4 。')
+            first=json.loads((out/'manifest.jsonl').read_text().splitlines()[0])
+            self.assertEqual((first['text'],first['phones']),('第一句测试。','d i4 i1 j ü4 c e4 sh i4 。'))
             self.assertEqual(before,d.sha256(src/'wav/cn0202_000002.wav'))
             self.assertEqual(d.prepare(src,out,expected_count=60,expected_source_sha256=digest),report)
             for p in (out/'wav_22050').glob('*.wav'):

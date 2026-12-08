@@ -35,7 +35,7 @@ bash run.sh prepare
 bash run.sh stats
 ```
 
-`audit` hashes all source WAVs, text and merge provenance. `prepare` verifies that source fingerprint and writes normalized text, converted WAVs, checksums, split manifests and Chinese tokens. Malformed pairs fail; reviewed exclusions are explicit and capped at1%. Dataset files are reused only after checksum verification. Exp configuration, source code, dataset identity and runtime versions are frozen together. Changing data/frontend/batching requires a new experiment name (and a new data directory for data changes).
+`audit` hashes all source WAVs, text and merge provenance. `prepare` verifies that source fingerprint and writes normalized text, its phones, converted WAVs, checksums, split manifests and Chinese tokens. Malformed pairs fail; reviewed exclusions are explicit and capped at1%. Dataset files are reused only after checksum verification. Exp configuration, source code, dataset identity and runtime versions are frozen together. Changing data/frontend/batching requires a new experiment name (and a new data directory for data changes).
 
 **Before full training:** confirm both merged source datasets contain the same speaker. For the first preparation of the real experiment, pass `--speaker-confirmed` only after that confirmation:
 
@@ -60,15 +60,32 @@ CN_TTS_ROOT=/app/tts_tr/tr/cn0202
 
 Tests use real synthetic WAVs to verify stereo conversion, resampling, raw-data isolation, duplicate leakage and integrity checks, plus frozen config/snapshot/recovery behavior. Native statistics, CUDA/backward checks and a real training pilot are separate integration checks.
 
+## Chinese frontend (version 2, `g2pw_phrases_v1`)
+
+Recipe version 1 let ESPnet call `pypinyin_g2p_phone` on Chinese text. pypinyin reads characters outside its phrase dictionary with one fixed reading, so labels such as 行长 (`xing2 zhang3`) or 头发很长 (`zhang3`) disagreed with the recordings. Version 2 fixes every reading during `prepare` and hands ESPnet phones (`token_type: phn`, `g2p: null`):
+
+1. `normalize_text`, unchanged;
+2. the longest pypinyin dictionary phrase at each position;
+3. g2pW, which reads the whole sentence, for other characters, accepted only when pypinyin also lists that reading for the character (the public g2pW model follows Taiwanese readings for some characters);
+4. the pypinyin single-character reading otherwise.
+
+The phone inventory is still initials plus tone-bearing finals. On 25 everyday sentences (186 polyphonic characters) written for this change, version 1 read 89.8% correctly and version 2 98.9%; on 520 sentences of the CPP test set version 2 reads 90.4%, the misses being mostly rare characters that keep a Taiwanese reading. `data/<name>/frontend-report.json` records how many readings came from each source.
+
+Phones are written to `train|dev|eval/text` and to `phones` in `manifest.jsonl`; `text` in the manifest stays the normalized characters. A dataset prepared by version 1 is refused: pass a new `--data-name` (for example `cn0202_v2`) and a new `--name`. The supervisor still trains from random initialization only.
+
+`bootstrap.sh` installs `g2pw==0.1.2`, downloads its model (about 600 MB, checksum verified) to `cache/g2pw/G2PWModel` and caches the `bert-base-chinese` tokenizer. Set `HF_ENDPOINT` to a mirror if huggingface.co is unreachable, or place the model yourself and set `G2PW_MODEL_DIR`. `run.sh` sets `HF_HUB_OFFLINE=1`.
+
 ## Inference contract
 
 ```python
-from frontend import normalize_text  # bundled in every snapshot
+from frontend import phoneme_text  # bundled in every snapshot
 from espnet2.bin.tts_inference import Text2Speech
 synth = Text2Speech(train_config='config.yaml', model_file='model.pth', device='cpu')
-result = synth(normalize_text('今天是2026年11月15日。'))
+result = synth(phoneme_text('今天是2026年11月15日。'))
 ```
 
-Install the observed runtime requirements (at least `cn2an==0.5.23` and pinned ESPnet pypinyin). Training text is normalized before ESPnet; clients must apply the same normalizer. Unsupported English words fail explicitly. Pypinyin preserves lexical tones but has polyphone/sandhi limitations. Validate numbers, dates, neutral tones and 一/不/third tones by listening; synthetic sample generation is not a human naturalness assessment.
+This applies to snapshots whose manifest says `g2p: g2pw_phrases_v1`. Snapshots of earlier experiments (`g2p: pypinyin_g2p_phone`, such as `cn0202_vits_phone_confirmed_v1`) still take `normalize_text(text)`; use the `frontend.py` bundled with each snapshot.
+
+Install the observed runtime requirements (at least `cn2an==0.5.23`, `g2pw==0.1.2` with its model, and pinned ESPnet pypinyin). Clients must produce phones the same way. Unsupported English words fail explicitly. Tone sandhi is not modeled beyond what the phrase dictionary records. Validate numbers, dates, neutral tones and 一/不/third tones by listening; synthetic sample generation is not a human naturalness assessment.
 
 Data licensing and speaker/source metadata travel with the source corpus; the recipe does not assume the `csmsc_fish_remote_full` audio is the original public CSMSC speaker solely from its transcripts.
