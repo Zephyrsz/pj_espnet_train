@@ -19,7 +19,8 @@ import time
 
 from .pipeline_lib import ESPnet_COMMIT, freeze_experiment, load_model_state, make_config
 from .prepare_data import SOURCE_SHA256, SOURCE_COUNT, inventory_source, prepare, sha256, verify_dataset, write_json
-from .frontend import normalize_text, G2P
+from . import frontend
+from .frontend import G2P, phonemes
 from .snapshots import SNAPSHOT_EPOCHS, RECOVERY_EPOCHS, inspect_checkpoint, publish_snapshot
 
 SOURCE = Path(__file__).resolve().parent
@@ -37,7 +38,6 @@ def environment(root, *, cuda=False, min_free_gb=0):
     import soundfile
     import espnet2
     from espnet2.tasks.gan_tts import GANTTSTask  # checks compiled/runtime dependencies
-    from espnet2.text.phoneme_tokenizer import PhonemeTokenizer
     package = Path(espnet2.__file__).resolve().parent
     site = root / 'runtime/lib/python3.12/dist-packages'
     if package != (site / 'espnet2').resolve():
@@ -52,12 +52,13 @@ def environment(root, *, cuda=False, min_free_gb=0):
     if cuda and not torch.cuda.is_available():
         raise ValueError('CUDA GPU unavailable; refusing to train on CPU')
     # Force dictionary/frontend initialization before a long job is submitted.
-    assert PhonemeTokenizer(g2p_type='pypinyin_g2p_phone').text2tokens('今天是个好日子。')
+    # This loads the g2pW model and reads a sentence whose dictionary reading is wrong.
+    assert phonemes('银行行长。')[:6] == ['in2','h','ang2','h','ang2','zh'], 'Chinese frontend is not reading from context'
     result = dict(checked_at=now(), espnet_commit=commit, python=sys.version.split()[0],
                   torch=torch.__version__, torchaudio=torchaudio.__version__,
                   cuda_build=torch.version.cuda, free_gb=round(free_gb,2),
                   packages={name:version(name) for name in
-                            ('numpy','scipy','soundfile','PyYAML','pypinyin','cn2an','tensorboard')})
+                            ('numpy','scipy','soundfile','PyYAML','pypinyin','cn2an','g2pw','onnxruntime','transformers','tensorboard')})
     if torch.cuda.is_available():
         result.update(gpu=torch.cuda.get_device_name(0), capability=torch.cuda.get_device_capability(0),
                       gpu_total_gb=torch.cuda.get_device_properties(0).total_memory/1e9)
@@ -79,8 +80,6 @@ def audit(args, root):
 
 def prepare_experiment(args, root, exp, data, *, expected_digest=None):
     import yaml
-    from espnet2.text.cleaner import TextCleaner
-    from espnet2.text.phoneme_tokenizer import PhonemeTokenizer
     env = environment(root, min_free_gb=args.min_free_gb)
     if expected_digest is None:
         audit_path = root / 'reports' / f'{args.data_name}.source-audit.json'
@@ -90,13 +89,11 @@ def prepare_experiment(args, root, exp, data, *, expected_digest=None):
         expected_digest = args.source_sha256 or audit_record['source_manifest_sha256']
     report = prepare(args.source, data, expected_count=args.expected_count, expected_source_sha256=expected_digest)
     rows = [json.loads(s) for s in (data/'manifest.jsonl').read_text().splitlines()]
-    cleaner = TextCleaner(None)
-    tokenizer = PhonemeTokenizer(g2p_type='pypinyin_g2p_phone')
     symbols = Counter()
     frontend_errors = []
     for row in rows:
         try:
-            phones = tokenizer.text2tokens(cleaner(row['text']))
+            phones = row['phones'].split(' ')
             if not phones or not any(p not in {'^','$','?','_','#','[',']'} for p in phones):
                 raise ValueError('No pronounceable phonemes')
             if any(any('\u3400'<=c<='\u9fff' for c in token) for token in phones):
@@ -104,7 +101,8 @@ def prepare_experiment(args, root, exp, data, *, expected_digest=None):
             symbols.update(phones)
         except Exception as error:
             frontend_errors.append(dict(utt_id=row['utt_id'], error=str(error)))
-    write_json(data/'frontend-report.json', dict(errors=frontend_errors, symbol_counts=dict(symbols), checked_utterances=len(rows)))
+    write_json(data/'frontend-report.json', dict(errors=frontend_errors, symbol_counts=dict(symbols), checked_utterances=len(rows),
+                                               g2p=G2P, reading_sources=dict(frontend.STATS)))
     if frontend_errors:
         raise ValueError(f'Frontend failed on {len(frontend_errors)} records; see frontend-report.json')
     # Inventory only: all corpus text is used to discover frontend symbols.
@@ -123,7 +121,7 @@ def prepare_experiment(args, root, exp, data, *, expected_digest=None):
                     espnet_commit=ESPnet_COMMIT, upstream_sha256=sha256(MODEL_CONFIG),
                     source_sha256={p.name:sha256(p) for p in sorted(SOURCE.glob('*.py')) if p.name != 'deploy.py'},
                     runtime={k:env[k] for k in ('python','torch','torchaudio','cuda_build','packages')},
-                    corpus='liufei', source_manifest_sha256=report['source_manifest_sha256'], initialization='random', g2p='pypinyin_g2p_phone', speaker_confirmed=args.speaker_confirmed)
+                    corpus='liufei', source_manifest_sha256=report['source_manifest_sha256'], initialization='random', g2p=G2P, speaker_confirmed=args.speaker_confirmed)
     freeze_experiment(exp, config, contract)
     conf_path = exp/'train.yaml'
     if conf_path.exists() and yaml.safe_load(conf_path.read_text()) != config:
@@ -243,11 +241,11 @@ def sample(exp, data, *, model, split='dev', count=10, device='cpu', threads=4):
     folder.mkdir(parents=True,exist_ok=True)
     results = []
     with torch.inference_mode():
-        tts('你好。', decode_conf={'max_len': 2500})
+        tts('n i3 h ao3 。', decode_conf={'max_len': 2500})
         for row in rows:
             if device == 'cuda': torch.cuda.synchronize()
             start = time.perf_counter()
-            wav = tts(normalize_text(row['text']), decode_conf={'max_len': 2500})['wav'].detach().cpu().numpy()
+            wav = tts(row['phones'], decode_conf={'max_len': 2500})['wav'].detach().cpu().numpy()
             seconds = time.perf_counter()-start
             if not len(wav) or not np.isfinite(wav).all():
                 raise ValueError(f'Invalid synthesized waveform: {row["utt_id"]}')
@@ -257,7 +255,7 @@ def sample(exp, data, *, model, split='dev', count=10, device='cpu', threads=4):
                                 duration_seconds=len(wav)/tts.fs, elapsed_seconds=seconds,
                                 rtf=seconds/(len(wav)/tts.fs), peak=float(np.max(np.abs(wav)))))
     report = dict(model=str(model),model_sha256=sha256(model), split=split,device=device,
-                  threads=threads,includes_frontend=True,excludes_load_and_warmup=True,
+                  threads=threads,includes_frontend=False,excludes_load_and_warmup=True,
                   listening_review_completed=False,max_mel_frames=2500,results=results)
     write_json(folder/'report.json',report)
     print(f'Synthesized {len(results)} {split} sentences: {folder}',flush=True)
@@ -376,12 +374,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=['check','prepare','stats','train','status','sample','package','audit','launch'])
     parser.add_argument('--root',type=Path,required=True)
-    parser.add_argument('--name',default='liufei_vits_phone_v1')
+    parser.add_argument('--name',default='liufei_vits_phone_v2')
     parser.add_argument('--source',type=Path,default=Path('/app/jp_tts_tr/ds/liufei'))
     parser.add_argument('--source-sha256',default=SOURCE_SHA256)
     parser.add_argument('--speaker-confirmed',action='store_true',help='Use the chosen corpus as one speaker')
     parser.add_argument('--expected-count',type=int,default=SOURCE_COUNT)
-    parser.add_argument('--data-name',default='liufei_v1')
+    parser.add_argument('--data-name',default='liufei_v2')
     parser.add_argument('--batch-bins',type=int,help='Preparation only; immutable once frozen')
     parser.add_argument('--until-epoch',type=int,help='Stage target; frozen upper limit is 1200 epochs / 600k updates')
     parser.add_argument('--chunk-epochs',type=int,default=10)

@@ -94,3 +94,49 @@ fn locates_the_bundled_runtime_and_calls_the_installed_module() {
         format!("{root}/runtime\n\n-P\n-m\ntts_task\nprepare\n--source\n{root}/input/jingshanghe\n--root\n{root}\n", root=root.display())
     );
 }
+
+#[test]
+fn mandarin_task_gets_its_frontend_model_and_stays_offline() {
+    let temp = std::env::temp_dir().join(format!("tts-runner-zh-test-{}", std::process::id()));
+    let root = temp.join("relocated");
+    let python = root.join("runtime/bin/python3.12");
+    fs::create_dir_all(python.parent().unwrap()).unwrap();
+    fs::write(
+        &python,
+        "#!/bin/sh\nprintf '%s\\n' \"$G2PW_MODEL_DIR\" \"$HF_HUB_OFFLINE\" \"$@\"\n",
+    )
+    .unwrap();
+    fs::set_permissions(&python, fs::Permissions::from_mode(0o700)).unwrap();
+    let binary = root.join("tts-runner");
+    fs::copy(env!("CARGO_BIN_EXE_tts-runner"), &binary).unwrap();
+    let run = |model: Option<&str>| {
+        let mut command = Command::new(&binary);
+        command
+            .args(["zh", "status"])
+            .env_remove("G2PW_MODEL_DIR")
+            .env_remove("HF_HUB_OFFLINE");
+        if let Some(model) = model {
+            command
+                .env("G2PW_MODEL_DIR", model)
+                .env("HF_HUB_OFFLINE", "0");
+        }
+        String::from_utf8(command.output().unwrap().stdout).unwrap()
+    };
+    let default = run(None);
+    let chosen = run(Some("/models/g2pw"));
+    let root = root.canonicalize().unwrap();
+    fs::remove_dir_all(temp).unwrap();
+    let arguments = format!(
+        "-P\n-m\ntts_task.zh\nstatus\n--source\n/app/jp_tts_tr/ds/liufei\n--root\n{root}\n",
+        root = root.display()
+    );
+    assert_eq!(
+        default,
+        format!(
+            "{root}/cache/g2pw/G2PWModel\n1\n{arguments}",
+            root = root.display()
+        )
+    );
+    // An operator's own model location and network policy are kept.
+    assert_eq!(chosen, format!("/models/g2pw\n0\n{arguments}"));
+}

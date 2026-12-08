@@ -4,7 +4,7 @@ Thor 上的部署路径为 `/app/jp_tts_tr/task_runner`。默认从可执行文�
 
 更换语料目录、创建模型实验和启动续训的命令见 [Thor 训练任务操作说明](TASK_SETUP.md)。
 
-中文 Liufei 的 1,200 epoch 训练配方和启动命令见 [Liufei 中文 VITS 训练计划](LIUFEI_PLAN.md)。
+中文 Liufei 的 1,200 epoch 训练配方和启动命令见 [Liufei 中文 VITS 训练计划](LIUFEI_PLAN.md)。中文配方的多音字读音由词组词典和 g2pW 在预处理时确定，依赖和模型的安装也在该文档中。
 
 pj_gpuserver2 的 x86_64 日语任务见 [jp-f02 日语 VITS 训练计划](JP_F02_PLAN.md)。
 

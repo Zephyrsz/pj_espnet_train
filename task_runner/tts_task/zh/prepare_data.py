@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 import re
 import unicodedata
-from .frontend import normalize_text
+from .frontend import FRONTEND_VERSION, G2P, normalize_text, phonemes_batch
 
 SOURCE_SHA256 = None
 SOURCE_COUNT = 13958
@@ -108,7 +108,7 @@ def verify_dataset(out):
     return report
 
 
-def prepare(source, out, *, expected_count=SOURCE_COUNT, expected_source_sha256=SOURCE_SHA256, seed=777):
+def prepare(source, out, *, expected_count=SOURCE_COUNT, expected_source_sha256=SOURCE_SHA256, seed=777, phonemize=None):
     source,out = Path(source).resolve(),Path(out).resolve()
     if out.is_relative_to(source) or source.is_relative_to(out):
         raise ValueError('Source and output must be separate directories')
@@ -116,7 +116,8 @@ def prepare(source, out, *, expected_count=SOURCE_COUNT, expected_source_sha256=
     if expected_source_sha256 is not None and digest != expected_source_sha256:
         raise ValueError(f'Source identity changed: expected {expected_source_sha256}, got {digest}')
     settings = dict(source=str(source),source_manifest_sha256=digest,source_utterances=expected_count,
-                    corpus='liufei',fs=22050,min_duration=.4,max_duration=25.0,seed=seed,normalizer_version=1)
+                    corpus='liufei',fs=22050,min_duration=.4,max_duration=25.0,seed=seed,normalizer_version=1,
+                    g2p=G2P,frontend_version=FRONTEND_VERSION)
     if (out/'dataset.json').exists():
         report = verify_dataset(out)
         if any(report.get(k)!=v for k,v in settings.items()):
@@ -183,6 +184,11 @@ def prepare(source, out, *, expected_count=SOURCE_COUNT, expected_source_sha256=
     write_json(out/'rejected.json',rejected)
     if len(rejected)>max(1,int(expected_count*.01)):
         raise ValueError('More than 1% records require review; see rejected.json')
+    # ESPnet reads phones, not characters: the reading of every character is fixed here.
+    for row,phones in zip(rows,(phonemize or phonemes_batch)([r['text'] for r in rows])):
+        if not phones or any(not p or ' ' in p for p in phones):
+            raise ValueError(f"Frontend produced no usable phones: {row['utt_id']}")
+        row['phones']=' '.join(phones)
     splits=assign_splits(rows,seed)
     for row in rows:
         row['split']=splits[row['utt_id']]
@@ -190,7 +196,7 @@ def prepare(source, out, *, expected_count=SOURCE_COUNT, expected_source_sha256=
     for split in ('train','dev','eval'):
         selected=[r for r in rows if r['split']==split]
         folder=out/split;folder.mkdir(exist_ok=True)
-        for filename,field in [('text','text'),('wav.scp','wav')]:
+        for filename,field in [('text','phones'),('wav.scp','wav')]:
             (folder/filename).write_text(''.join(f"{r['utt_id']} {r[field]}\n" for r in selected),encoding='utf-8')
         (folder/'utt2spk').write_text(''.join(f"{r['utt_id']} LIUFEI\n" for r in selected))
         (folder/'spk2utt').write_text('LIUFEI '+' '.join(r['utt_id'] for r in selected)+'\n')

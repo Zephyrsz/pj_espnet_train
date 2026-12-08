@@ -137,6 +137,16 @@ fn launch(
             .env("GIT_CONFIG_GLOBAL", "/dev/null")
             .env_remove("PYTHONPATH");
     }
+    if language == Some("zh") {
+        // The Mandarin frontend reads its polyphone model and tokenizer from
+        // the task directory and must not wait on the network during a run.
+        if env::var_os("G2PW_MODEL_DIR").is_none() {
+            command.env("G2PW_MODEL_DIR", root.join("cache/g2pw/G2PWModel"));
+        }
+        if env::var_os("HF_HUB_OFFLINE").is_none() {
+            command.env("HF_HUB_OFFLINE", "1");
+        }
+    }
     if let Some(schedule) = schedule {
         command.env("TTS_TASK_EPOCH_PLAN", schedule);
     } else if language.is_some() {

@@ -28,7 +28,7 @@ def make_config(upstream, token_path, *, batch_bins=1500000):
     if batch_bins < 1:
         raise ValueError('batch_bins must be positive')
     config.update(token_list=str(token_path), token_type='phn', cleaner=None,
-                  g2p='pypinyin_g2p_phone', use_preprocessor=True,
+                  g2p=None, use_preprocessor=True,
                   feats_extract='linear_spectrogram',
                   feats_extract_conf=dict(n_fft=1024, hop_length=256, win_length=None),
                   normalize=None, pitch_extract=None, pitch_normalize=None,

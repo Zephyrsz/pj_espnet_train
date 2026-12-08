@@ -8,8 +8,8 @@ import sys
 
 
 ROOT = "/app/jp_tts_tr/task_runner"
-TASK = "liufei_vits_phone_v1"
-DATA = "liufei_v1"
+TASK = "liufei_vits_phone_v2"
+DATA = "liufei_v2"
 SOURCE = "/app/jp_tts_tr/ds/liufei"
 
 
