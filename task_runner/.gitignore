@@ -1,0 +1,13 @@
+/target/
+/dist/
+/build/
+/*.egg-info/
+__pycache__/
+/tts-runner
+/runtime/
+/espnet/
+/input/
+/locks/
+/verification.json
+/verification.exit
+/prepare.exit
