@@ -34,10 +34,11 @@ class Catalog:
     def list(self):
         result=[]
         for record in self._records():
-            row={**record,'status':'ready','snapshot_count':0}
+            row={**record,'status':'empty','snapshot_count':0}
             try:
                 source=self._source(record)
-                row.update(layout=source.kind,snapshot_count=len(source.list()))
+                count=len(source.list())
+                row.update(layout=source.kind,snapshot_count=count,status='ready' if count else 'empty')
             except (ValueError,OSError,KeyError,TypeError) as error:
                 row.update(status='unavailable',error=str(error))
             result.append(row)

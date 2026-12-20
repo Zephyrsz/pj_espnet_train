@@ -1,0 +1,2 @@
+Local evaluation model package. No model redistribution license is asserted.
+Obtain the applicable model, voice, and training data permissions before distribution.

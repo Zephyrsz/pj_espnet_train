@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-11-16T23:57:13.913138+00:00",
+  "checkpoint_verified": {
+    "epoch": 800,
+    "train_batches": 400000,
+    "optimizers": [
+      {
+        "min": 400000.0,
+        "max": 400000.0
+      },
+      {
+        "min": 400000.0,
+        "max": 400000.0
+      }
+    ],
+    "checked_at": "2026-11-16T23:57:12.880321+00:00"
+  },
+  "snapshot_and_recovery_hashes_verified": true,
+  "historical_interruptions": {
+    "train-to-epoch-10.log": [
+      "[iZgw8b60d5mvp4chauyi20Z] 2026-11-15 09:23:49,845 (trainer:322) INFO: 9/10epoch started. Estimated time to finish: 5 minutes and 11.18 seconds\n[iZgw8b60d5mvp4chauyi20Z] 2026-11-15 09:24:04,966 (gan_trainer:311) INFO: 9epoch:train:1-50batch: iter_time=0.002, discriminator_forward_time=0.070, discriminator_loss=2.558, discriminator_real_loss=1.310, discriminator_fake_loss=1.248, discriminator_backward_time=0.009, discriminator_optim_step_time=0.048, optim1_lr0=1.999e-04, discriminator_train_time=0.128, generator_forward_time=0.028, generator_loss=33.818, generator_mel_loss=23.841, generator_kl_loss=1.832, generator_dur_loss=2.634, generator_adv_loss=2.257, generator_feat_match_loss=3.255, generator_backward_time=0.105, generator_optim_step_time=0.035, optim0_lr0=1.999e-04, generator_train_time=0.170, train_time=0.302\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/app/tts_tr/tr/cn0202/espnet/espnet2/bin/gan_tts_train.py\", line 22, in <module>\n    main()\n  File \"/app/tts_tr/tr/cn0202/espnet/espnet2/bin/gan_tts_train.py\", line 18, in main\n    GANTTSTask.main(cmd=cmd)\n  File \"/app/tts_tr/tr/cn0202/espnet/espnet2/tasks/abs_task.py\", line 1313, in main\n    cls.main_worker(args)\n  File \"/app/tts_tr/tr/cn0202/espnet/espnet2/tasks/abs_task.py\", line 1673, in main_worker\n    cls.trainer.run(\n  File \"/app/tts_tr/tr/cn0202/espnet/espnet2/train/trainer.py\", line 341, in run\n    all_steps_are_invalid = cls.train_one_epoch(\n                            ^^^^^^^^^^^^^^^^^^^^\n  File \"/app/tts_tr/tr/cn0202/espnet/espnet2/train/gan_trainer.py\", line 266, in train_one_epoch\n    optimizer.step()\n  File \"/app/tts_tr/tr/cn0202/.venv/lib/python3.12/site-packages/torch/optim/lr_scheduler.py\", line 166, in wrapper\n    return func.__get__(opt, opt.__class__)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/tts_tr/tr/cn0202/.venv/lib/python3.12/site-packages/torch/optim/optimizer.py\", line 533, in wrapper\n    out = func(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/tts_tr/tr/cn0202/.venv/lib/python3.12/site-packages/torch/optim/optimizer.py\", line 81, in _use_grad\n    ret = func(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/tts_tr/tr/cn0202/.venv/lib/python3.12/site-packages/torch/optim/adam.py\", line 248, in step\n    adam(\n  File \"/app/tts_tr/tr/cn0202/.venv/lib/python3.12/site-packages/torch/optim/optimizer.py\", line 151, in maybe_fallback\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^"
+    ],
+    "train-to-epoch-60.log": [
+      "[iZgw8b60d5mvp4chauyi20Z] 2026-11-15 11:37:50,827 (gan_trainer:311) INFO: 59epoch:train:351-400batch: iter_time=6.331e-05, discriminator_forward_time=0.070, discriminator_loss=2.171, discriminator_real_loss=1.084, discriminator_fake_loss=1.087, discriminator_backward_time=0.009, discriminator_optim_step_time=0.048, optim1_lr0=1.993e-04, discriminator_train_time=0.128, generator_forward_time=0.028, generator_loss=30.117, generator_mel_loss=17.541, generator_kl_loss=1.753, generator_dur_loss=2.057, generator_adv_loss=2.834, generator_feat_match_loss=5.932, generator_backward_time=0.105, generator_optim_step_time=0.031, optim0_lr0=1.993e-04, generator_train_time=0.166, train_time=0.295\n[iZgw8b60d5mvp4chauyi20Z] 2026-11-15 11:38:04,319 (gan_trainer:311) INFO: 59epoch:train:401-450batch: iter_time=6.831e-05, discriminator_forward_time=0.064, discriminator_loss=2.189, discriminator_real_loss=1.113, discriminator_fake_loss=1.076, discriminator_backward_time=0.009, discriminator_optim_step_time=0.041, optim1_lr0=1.993e-04, discriminator_train_time=0.116, generator_forward_time=0.025, generator_loss=30.313, generator_mel_loss=17.843, generator_kl_loss=1.756, generator_dur_loss=2.023, generator_adv_loss=2.788, generator_feat_match_loss=5.904, generator_backward_time=0.095, generator_optim_step_time=0.032, optim0_lr0=1.993e-04, generator_train_time=0.153, train_time=0.270\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/app/tts_tr/tr/cn0202/espnet/espnet2/bin/gan_tts_train.py\", line 22, in <module>\n    main()\n  File \"/app/tts_tr/tr/cn0202/espnet/espnet2/bin/gan_tts_train.py\", line 18, in main\n    GANTTSTask.main(cmd=cmd)\n  File \"/app/tts_tr/tr/cn0202/espnet/espnet2/tasks/abs_task.py\", line 1313, in main\n    cls.main_worker(args)\n  File \"/app/tts_tr/tr/cn0202/espnet/espnet2/tasks/abs_task.py\", line 1673, in main_worker\n    cls.trainer.run(\n  File \"/app/tts_tr/tr/cn0202/espnet/espnet2/train/trainer.py\", line 341, in run\n    all_steps_are_invalid = cls.train_one_epoch(\n                            ^^^^^^^^^^^^^^^^^^^^\n  File \"/app/tts_tr/tr/cn0202/espnet/espnet2/train/gan_trainer.py\", line 166, in train_one_epoch\n    retval = model(forward_generator=turn == \"generator\", **batch)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/tts_tr/tr/cn0202/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/tts_tr/tr/cn0202/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/tts_tr/tr/cn0202/espnet/espnet2/gan_tts/espnet_model.py\", line 161, in forward\n    return self.tts(**batch)\n           ^^^^^^^^^^^^^^^^^\n  File \"/app/tts_tr/tr/cn0202/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/tts_tr/tr/cn0202/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl"
+    ]
+  },
+  "broken_links": {
+    "train.total_count.ave_1best.pth": "2epoch.pth"
+  },
+  "gpu": "index, name, utilization.gpu [%], memory.used [MiB], memory.total [MiB]\n0, NVIDIA L20, 0 %, 4919 MiB, 46068 MiB\n1, NVIDIA L20, 0 %, 4919 MiB, 46068 MiB\n2, NVIDIA L20, 0 %, 4919 MiB, 46068 MiB\n3, NVIDIA L20, 0 %, 5405 MiB, 46068 MiB\n4, NVIDIA L20, 0 %, 4911 MiB, 46068 MiB\n5, NVIDIA L20, 0 %, 3881 MiB, 46068 MiB\n6, NVIDIA L20, 0 %, 37147 MiB, 46068 MiB\n7, NVIDIA L20, 0 %, 37147 MiB, 46068 MiB\n",
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p3 1008G  532G  436G  55% /\n",
+  "interruption_endings_and_processes": {
+    "train-to-epoch-10.log": [
+      "    func(",
+      "  File \"/app/tts_tr/tr/cn0202/.venv/lib/python3.12/site-packages/torch/optim/adam.py\", line 773, in _multi_tensor_adam",
+      "    1 - beta1 ** _get_value(step) for step in device_state_steps",
+      "                 ^^^^^^^^^^^^^^^^",
+      "  File \"/app/tts_tr/tr/cn0202/.venv/lib/python3.12/site-packages/torch/optim/optimizer.py\", line 96, in _get_value",
+      "    return x.item() if isinstance(x, torch.Tensor) else x",
+      "           ^^^^^^^^",
+      "KeyboardInterrupt",
+      "",
+      "# 2026-11-15T01:25:22.654467+00:00 /app/tts_tr/tr/cn0202/.venv/bin/python -m espnet2.bin.gan_tts_train --config /app/tts_tr/tr/cn0202/exp/cn0202_vits_phone_confirmed_v1/train.yaml --train_data_path_and_name_and_type /app/tts_tr/tr/cn0202/data/cn0202_v1/train/text,text,text --train_data_path_and_name_and_type /app/tts_tr/tr/cn0202/data/cn0202_v1/train/wav.scp,speech,sound --valid_data_path_and_name_and_type /app/tts_tr/tr/cn0202/data/cn0202_v1/dev/text,text,text --valid_data_path_and_name_and_type /app/tts_tr/tr/cn0202/data/cn0202_v1/dev/wav.scp,speech,sound --ngpu 1 --output_dir /app/tts_tr/tr/cn0202/exp/cn0202_vits_phone_confirmed_v1 --resume true --max_epoch 10 --train_shape_file /app/tts_tr/tr/cn0202/exp/cn0202_vits_phone_confirmed_v1/stats/train/text_shape.phn --train_shape_file /app/tts_tr/tr/cn0202/exp/cn0202_vits_phone_confirmed_v1/stats/train/speech_shape --valid_shape_file /app/tts_tr/tr/cn0202/exp/cn0202_vits_phone_confirmed_v1/stats/valid/text_shape.phn --valid_shape_file /app/tts_tr/tr/cn0202/exp/cn0202_vits_phone_confirmed_v1/stats/valid/speech_shape",
+      "Failed to import Flash Attention, using ESPnet default: No module named 'flash_attn'",
+      "/app/tts_tr/tr/cn0202/.venv/bin/python /app/tts_tr/tr/cn0202/espnet/espnet2/bin/gan_tts_train.py --config /app/tts_tr/tr/cn0202/exp/cn0202_vits_phone_confirmed_v1/train.yaml --train_data_path_and_name_and_type /app/tts_tr/tr/cn0202/data/cn0202_v1/train/text,text,text --train_data_path_and_name_and_type /app/tts_tr/tr/cn0202/data/cn0202_v1/train/wav.scp,speech,sound --valid_data_path_and_name_and_type /app/tts_tr/tr/cn0202/data/cn0202_v1/dev/text,text,text --valid_data_path_and_name_and_type /app/tts_tr/tr/cn0202/data/cn0202_v1/dev/wav.scp,speech,sound --ngpu 1 --output_dir /app/tts_tr/tr/cn0202/exp/cn0202_vits_phone_confirmed_v1 --resume true --max_epoch 10 --train_shape_file /app/tts_tr/tr/cn0202/exp/cn0202_vits_phone_confirmed_v1/stats/train/text_shape.phn --train_shape_file /app/tts_tr/tr/cn0202/exp/cn0202_vits_phone_confirmed_v1/stats/train/speech_shape --valid_shape_file /app/tts_tr/tr/cn0202/exp/cn0202_vits_phone_confirmed_v1/stats/valid/text_shape.phn --valid_shape_file /app/tts_tr/tr/cn0202/exp/cn0202_vits_phone_confirmed_v1/stats/valid/speech_shape"
+    ],
+    "train-to-epoch-60.log": [
+      "    return self._call_impl(*args, **kwargs)",
+      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/app/tts_tr/tr/cn0202/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl",
+      "    return forward_call(*args, **kwargs)",
+      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/app/tts_tr/tr/cn0202/espnet/espnet2/gan_tts/vits/vits.py\", line 326, in forward",
+      "    return self._forward_generator(",
+      "           ^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/app/tts_tr/tr/cn0202/espnet/espnet2/gan_tts/vits/vits.py\", line 439, in _forward_generator",
+      "    generator_loss=loss.item(),",
+      "                   ^^^^^^^^^^^",
+      "KeyboardInterrupt"
+    ],
+    "training_processes": [],
+    "checked_at": "2026-11-16T23:57:39.403460+00:00"
+  }
+}

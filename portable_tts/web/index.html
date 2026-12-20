@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f1">
+  <title>Local TTS</title>
+  <link rel="icon" href="/icons.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <span class="mark"><svg aria-hidden="true"><use href="/icons.svg#sound"></use></svg></span>
+        Local TTS
+      </div>
+      <span id="connection" class="connection" role="status" data-state="connecting">Connecting</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="heading">
+      <h1>Japanese text to speech</h1>
+      <span class="engine">ONNX Runtime <span aria-hidden="true">/</span> CPU</span>
+    </div>
+
+    <div class="workbench">
+      <form id="speech-form" class="editor">
+        <div class="section-heading">
+          <label for="speech-text">Input text</label>
+          <button type="button" id="example" class="quiet">
+            <svg aria-hidden="true"><use href="/icons.svg#file-text"></use></svg> Use sample
+          </button>
+        </div>
+        <div class="text-field">
+          <textarea id="speech-text" lang="ja" spellcheck="false" aria-describedby="char-count" required>こんにちは。今日はいい天気ですね。</textarea>
+          <span id="char-count" class="count">0 / 200</span>
+        </div>
+        <div class="settings">
+          <div>
+            <div class="settings-label"><label for="speed">Speed</label><output id="speed-value" for="speed">1.00×</output></div>
+            <input id="speed" type="range" min="0.70" max="1.30" step="0.05" value="1.00">
+            <div class="ticks" aria-hidden="true"><span>0.70×</span><span>1.30×</span></div>
+          </div>
+          <div>
+            <div class="settings-label"><label for="seed">Seed</label></div>
+            <input id="seed" type="number" value="777" min="0" max="2147483647" step="1" required>
+          </div>
+        </div>
+        <button id="generate" type="submit" class="primary" disabled>
+          <svg aria-hidden="true"><use href="/icons.svg#sound"></use></svg>
+          <span>Generate speech</span>
+        </button>
+        <p id="error" class="error" role="alert" hidden></p>
+      </form>
+
+      <section class="output" aria-labelledby="output-title">
+        <div class="section-heading">
+          <h2 id="output-title">Audio preview</h2>
+          <a id="download" class="icon-button" download="jingshanghe.wav" title="Download WAV" aria-label="Download WAV" hidden>
+            <svg aria-hidden="true"><use href="/icons.svg#download"></use></svg>
+          </a>
+        </div>
+        <div class="track" id="track" data-state="empty">
+          <canvas id="waveform" width="600" height="132" aria-hidden="true"></canvas>
+          <span id="track-label">No audio yet</span>
+        </div>
+        <div class="player-slot"><audio id="audio" controls preload="metadata" aria-label="Generated speech" hidden></audio></div>
+        <p id="result-status" class="result-status" role="status"></p>
+        <dl class="metadata">
+          <div><dt>Voice</dt><dd id="voice">Jingshanghe</dd></div>
+          <div><dt>Model</dt><dd id="version">600000</dd></div>
+          <div><dt>Format</dt><dd>WAV · 22.05 kHz · mono</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

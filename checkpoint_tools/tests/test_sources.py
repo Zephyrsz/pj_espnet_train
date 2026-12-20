@@ -46,6 +46,20 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(meta['experiment_id'], 'two')
         self.assertEqual(folder, b.path('same-id'))
 
+    def test_empty_local_library_does_not_require_config_to_mount_model_packages(self):
+        packaged = self.package('training')
+        local = Registry(self.root/'app')
+        catalog = Catalog(local.root)
+        mounted = catalog.register(packaged.versions)
+
+        catalog = Catalog(local.root)
+        empty, training = catalog.list()
+        self.assertEqual((empty['id'], empty['status'], empty['snapshot_count']), ('local', 'empty', 0))
+        self.assertEqual(catalog.models('local'), [])
+        self.assertEqual((training['id'], training['status'], training['snapshot_count']),
+                         (mounted['id'], 'ready', 1))
+        self.assertEqual(catalog.models(mounted['id'])[0]['id'], 'same-id')
+
     def test_raw_epochs_freeze_only_selected_snapshot_and_resolve_inline_tokens(self):
         train = self.root/'training'; (train/'milestones').mkdir(parents=True)
         (train/'config.yaml').write_text('tts: vits\nnum_iters_per_epoch: 1000\ntoken_list: [a, b]\n')

@@ -40,6 +40,8 @@ def environment(root, *, cuda=False, min_free_gb=0):
     from espnet2.tasks.gan_tts import GANTTSTask  # checks compiled/runtime dependencies
     package = Path(espnet2.__file__).resolve().parent
     site = root / 'runtime/lib/python3.12/dist-packages'
+    if Path(sys.prefix).resolve() == (root / '.venv').resolve():
+        site = root / '.venv/lib/python3.12/site-packages'
     if package != (site / 'espnet2').resolve():
         raise ValueError('Python imported ESPnet from outside the task runtime')
     metadata = json.loads((package / '_task_runner/install.json').read_text())

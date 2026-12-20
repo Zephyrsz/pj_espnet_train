@@ -52,7 +52,6 @@ fn launch(
 ) -> Result<(), Box<dyn Error>> {
     let mut args = args.peekable();
     let bundled = args.peek().is_none_or(|arg| arg != "--root");
-    let japanese = language == Some("jp");
     if language.is_some() && !bundled {
         return Err("Language tasks use their deployed Python runtime".into());
     }
@@ -62,11 +61,15 @@ fn launch(
         (
             root.to_owned(),
             None,
-            root.join(if japanese {
-                ".venv/bin/python"
-            } else {
-                "runtime/bin/python3.12"
-            }),
+            root.join(
+                if language == Some("jp")
+                    || (language == Some("zh") && !root.join("runtime").exists())
+                {
+                    ".venv/bin/python"
+                } else {
+                    "runtime/bin/python3.12"
+                },
+            ),
         )
     } else {
         let root = directory(&mut args, "--root")?;
@@ -106,7 +109,8 @@ fn launch(
         ]);
     }
     command.arg(recipe_action);
-    if japanese {
+    if bundled && python == root.join(".venv/bin/python") {
+        // The two isolated GPU server environments share physical GPU 5.
         command
             .env(
                 "CUDA_VISIBLE_DEVICES",

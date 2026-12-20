@@ -5,5 +5,6 @@ numpy==2.5.4
 PyYAML==6.0.2
 soundfile==0.13.1
 pyopenjtalk==0.4.1
+pypinyin==0.44.0
 jaconv==0.5.0
 espnet @ https://github.com/espnet/espnet/archive/b5b372ab9e065caf8b4f5ee14436b59ca3f28766.tar.gz

@@ -78,31 +78,38 @@ class SnapshotSource:
                 rows.append({'label':meta['id'],'steps':0,**meta,'source_layout':'package','source_path':str(folder),
                              'model_bytes':(folder/'model.pth').stat().st_size})
         else:
+            epochs = []
+            for parent in (self.root, self.root/'milestones'):
+                if not parent.is_dir():
+                    continue
+                for weight in parent.glob('*epoch.pth'):
+                    match = EPOCH.fullmatch(weight.name)
+                    if match and not weight.is_symlink() and weight.is_file():
+                        epochs.append((int(match[1]), weight))
+            if not epochs:
+                return rows
+
             config,settings,config_bytes,token_bytes=self._config()
             seen={}
-            for parent in (self.root,self.root/'milestones'):
-                if not parent.is_dir():continue
-                for weight in parent.glob('*epoch.pth'):
-                    match=EPOCH.fullmatch(weight.name)
-                    if not match or weight.is_symlink() or not weight.is_file():continue
-                    epoch=int(match[1]);before=weight.stat();sha=cached_digest(weight);after=weight.stat()
-                    if (before.st_size,before.st_mtime_ns)!=(after.st_size,after.st_mtime_ns):
-                        raise ValueError(f'Snapshot changed while reading: {weight}')
-                    if epoch in seen:
-                        if seen[epoch]!=sha:raise ValueError(f'Conflicting snapshots for epoch {epoch}')
-                        continue
-                    seen[epoch]=sha
-                    iters=settings.get('num_iters_per_epoch')
-                    steps=epoch*iters if type(iters) is int and iters>0 else 0
-                    rows.append({'id':f'epoch-{epoch}','label':f'epoch {epoch}',
-                                 'epoch':epoch,'steps':steps,'steps_derived':bool(steps),
-                                 'token_count':len(settings['token_list']),
-                                 'weights_format':'espnet-full-state-dict','tts':settings['tts'],
-                                 'source_layout':'espnet-epoch','source_path':str(weight),
-                                 'source_config':str(config),'model_bytes':after.st_size,
-                                 'files':{'model.pth':sha,
-                                          'config.yaml':hashlib.sha256(config_bytes).hexdigest(),
-                                          'tokens.txt':hashlib.sha256(token_bytes).hexdigest()}})
+            for epoch, weight in epochs:
+                before=weight.stat();sha=cached_digest(weight);after=weight.stat()
+                if (before.st_size,before.st_mtime_ns)!=(after.st_size,after.st_mtime_ns):
+                    raise ValueError(f'Snapshot changed while reading: {weight}')
+                if epoch in seen:
+                    if seen[epoch]!=sha:raise ValueError(f'Conflicting snapshots for epoch {epoch}')
+                    continue
+                seen[epoch]=sha
+                iters=settings.get('num_iters_per_epoch')
+                steps=epoch*iters if type(iters) is int and iters>0 else 0
+                rows.append({'id':f'epoch-{epoch}','label':f'epoch {epoch}',
+                             'epoch':epoch,'steps':steps,'steps_derived':bool(steps),
+                             'token_count':len(settings['token_list']),
+                             'weights_format':'espnet-full-state-dict','tts':settings['tts'],
+                             'source_layout':'espnet-epoch','source_path':str(weight),
+                             'source_config':str(config),'model_bytes':after.st_size,
+                             'files':{'model.pth':sha,
+                                      'config.yaml':hashlib.sha256(config_bytes).hexdigest(),
+                                      'tokens.txt':hashlib.sha256(token_bytes).hexdigest()}})
         return sorted(rows,key=lambda m:(int(m.get('steps') or 0),int(m.get('epoch') or 0),m['id']),reverse=True)
 
     def get(self,version):

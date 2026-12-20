@@ -121,7 +121,7 @@ async function refreshModels(preferred) {
     ['a', 'b'].forEach(slot => {
       const select = $(`experiment-${slot}`); select.replaceChildren();
       experiments.forEach(experiment => {
-        const option = node('option', `${experiment.label} · ${experiment.snapshot_count} 个快照${experiment.status !== 'ready' ? ' · 不可用' : ''}`);
+        const option = node('option', `${experiment.label} · ${experiment.snapshot_count} 个快照${experiment.status === 'unavailable' ? ' · 不可用' : ''}`);
         option.value = experiment.id; option.disabled = experiment.status !== 'ready';
         select.append(option);
       });
@@ -134,8 +134,9 @@ async function refreshModels(preferred) {
     await Promise.all(['a', 'b'].map(slot => loadModels(slot, previous[slot]?.version)));
     await refreshCompactChoices();
     $('directory-summary').textContent = `${experiments.filter(e => e.status === 'ready').length} 个目录可用`;
-    const unavailable = experiments.filter(e => e.status !== 'ready');
-    $('directory-status').textContent = unavailable.length ? unavailable.map(e => `${e.label}：${e.error}`).join('；') : '';
+    const unavailable = experiments.filter(e => e.status === 'unavailable');
+    $('directory-warnings').textContent = unavailable.map(e => `${e.label}：${e.error}`).join('；');
+    $('directory-warnings').hidden = !unavailable.length;
     $('progress').textContent = `A ${models.a.length} 个快照 · B ${models.b.length} 个快照 · CPU 串行合成`;
     saveSelection();
   } finally { loading = false; controls(); }
@@ -154,19 +155,21 @@ async function mountDirectory(event) {
   $('directory-error').hidden = true;
   loading = true; controls();
   $('directory-status').textContent = '正在检查目录、配置与快照完整性…';
-  let mounted;
   try {
     const payload = {path: $('directory-path').value.trim()};
     [['label', 'directory-label'], ['config', 'directory-config'], ['tokens', 'directory-tokens']].forEach(([name, id]) => {
       if ($(id).value.trim()) payload[name] = $(id).value.trim();
     });
-    const data = await api('/api/experiments', payload); mounted = data.experiment.id;
-    $('directory-status').textContent = `已加载 ${data.experiment.label}`;
+    const {experiment} = await api('/api/experiments', payload);
+    loading = false;
+    await refreshModels(experiment.id);
+    const mounted = experiments.find(e => e.id === experiment.id);
+    $('directory-status').textContent = mounted?.status === 'ready' ?
+      `已加载 ${mounted.label} · ${mounted.snapshot_count} 个快照` : '目录已登记，当前没有可用快照。';
   } catch (error) {
     $('directory-error').textContent = error.message; $('directory-error').hidden = false;
     $('directory-status').textContent = '目录加载失败，请检查路径和配套文件。';
   } finally { loading = false; controls(); }
-  if (mounted) await refreshModels(mounted);
 }
 
 function renderResult(slot, run) {
